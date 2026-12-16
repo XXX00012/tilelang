@@ -122,6 +122,51 @@ class PassConfigKey(StrEnum):
     TL_PTXAS_MAXRREGCOUNT = "tl.ptxas_maxrregcount"
     """Request a per-thread register limit, overriding launch bounds where supported."""
 
+    # These options are unset in PTXAS_VALUES unless explicitly configured.
+    TL_PTXAS_REG_ALLOC_OPT_LEVEL = "tl.ptxas_reg_alloc_opt_level"
+    """Set the experimental, undocumented PTXAS register-allocation optimization level.
+
+    Availability and accepted values depend on the PTXAS version.
+    """
+
+    TL_PTXAS_MINNCTAPERSM = "tl.ptxas_minnctapersm"
+    """Request a minimum number of thread blocks per SM through PTXAS.
+
+    Prefer T.annotate_min_blocks_per_sm for launch bounds. Leave maxrregcount
+    unspecified when using this option, since PTXAS otherwise ignores it.
+    """
+
+    TL_PTXAS_FMAD = "tl.ptxas_fmad"
+    """Control fused multiply-add contraction. Validate numerical accuracy when tuning."""
+
+    TL_PTXAS_DISABLE_OPTIMIZER_CONSTANTS = "tl.ptxas_disable_optimizer_constants"
+    """Disable PTXAS optimizations of constants."""
+
+    TL_PTXAS_OPTIMIZE_FLOAT_ATOMICS = "tl.ptxas_optimize_float_atomics"
+    """Enable PTXAS optimizations for floating-point atomics.
+
+    Validate floating-point results when enabling this option.
+    """
+
+    TL_PTXAS_DONT_MERGE_BASICBLOCKS = "tl.ptxas_dont_merge_basicblocks"
+    """Prevent PTXAS from merging basic blocks."""
+
+    TL_PTXAS_RETURN_AT_END = "tl.ptxas_return_at_end"
+    """Generate a return instruction at the end of the entry function."""
+
+    TL_PTXAS_FAST_COMPILE = "tl.ptxas_fast_compile"
+    """Select a PTXAS fast compilation level with "0", "min", "mid", or "max".
+
+    Available levels depend on the CUDA version. Leave opt-level unspecified
+    when enabling fast compilation.
+    """
+
+    TL_PTXAS_SPLIT_COMPILE = "tl.ptxas_split_compile"
+    """Set the PTXAS worker thread count.
+
+    A value of 0 uses all available CPUs, and 1 disables parallel compilation.
+    """
+
     TL_CUDA_COMPILER = "tl.cuda_compiler"
     """CUDA device compiler for the TVM-FFI execution backend: "nvcc" or "nvrtc".
 

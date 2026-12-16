@@ -1,0 +1,13 @@
+﻿protocol,id,mean_us,sd_us,run_1_us,run_2_us,run_3_us,run_4_us,run_5_us,baseline_us,latency_reduction_pct,speedup,register-usage-level,allow-expensive-optimizations,def-load-cache,def-store-cache,force-load-cache,force-store-cache,opt-level,maxrregcount,regAllocOptLevel,minnctapersm,fmad,disable-optimizer-constants,optimize-float-atomics,dont-merge-basicblocks,return-at-end,Ofast-compile,split-compile
+single,0,32.3584,0.0267731,32.32,32.352,32.384,32.352,32.384,32.3584,0.0,1.0,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+single,1,31.9614,0.0996484,32.128,31.967,31.904,31.872,31.936,32.3584,1.226884,1.0124212,10,True,ca,wb,ca,wb,2,216,2,None,True,True,False,True,False,0,2
+single,917,31.8976,0.0615532,31.872,31.904,32.0,31.872,31.84,32.3584,1.424051,1.0144462,6,None,cg,None,None,cs,None,231,2,None,False,True,True,False,False,mid,1
+single,2481,31.9358,0.1088127,32.032,31.807,31.904,32.064,31.872,32.3584,1.305998,1.0132328,None,None,None,cg,None,None,None,202,None,None,False,True,True,False,True,min,4
+confirmation,0,32.4044859,0.0091806,32.4139609,32.4047656,32.4076719,32.3892578,32.4067734,32.4044859,0.0,1.0,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+confirmation,1,31.9760422,0.0113645,31.9815156,31.9642266,31.9694844,31.993,31.9719844,32.4044859,1.322174,1.0133989,10,True,ca,wb,ca,wb,2,216,2,None,True,True,False,True,False,0,2
+confirmation,917,31.8963937,0.0069593,31.8952656,31.8984922,31.9069844,31.8884844,31.8927422,32.4044859,1.567969,1.0159295,6,None,cg,None,None,cs,None,231,2,None,False,True,True,False,False,mid,1
+confirmation,2481,31.9026203,0.003175,31.9013125,31.9047188,31.9017891,31.8985469,31.9067344,32.4044859,1.548754,1.0157312,None,None,None,cg,None,None,None,202,None,None,False,True,True,False,True,min,4
+example,0,32.4376899,0.0276051,32.3949575,32.4255246,32.4536254,32.4516417,32.4627003,32.4376899,0.0,1.0,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+example,1,32.014255,0.0319328,31.9598328,32.0279216,32.0411299,32.0286678,32.0137231,32.4376899,1.305379,1.0132264,10,True,ca,wb,ca,wb,2,216,2,None,True,True,False,True,False,0,2
+example,917,31.9448458,0.0280019,31.8963941,31.9628078,31.9649123,31.9479088,31.9522059,32.4376899,1.519356,1.015428,6,None,cg,None,None,cs,None,231,2,None,False,True,True,False,False,mid,1
+example,2481,31.9539765,0.0265429,31.9078697,31.9599575,31.9731006,31.9585519,31.9704026,32.4376899,1.491208,1.0151378,None,None,None,cg,None,None,None,202,None,None,False,True,True,False,True,min,4

@@ -1,0 +1,179 @@
+{
+  "changes": [
+    {
+      "key": "register-usage-level",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "def-load-cache",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "force-store-cache",
+      "dropped": false,
+      "sha": "7f3f5c3c6594cb2b17a7630c0e998f6ced6c7c3fc7d381d754c3ba92c044683e"
+    },
+    {
+      "key": "maxrregcount",
+      "dropped": false,
+      "sha": "119b9602541993986e2e7d9087b3f94e49fe3ffaa85fbc27cff057aa151d09a8"
+    },
+    {
+      "key": "regAllocOptLevel",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "fmad",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "disable-optimizer-constants",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "optimize-float-atomics",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "dont-merge-basicblocks",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "return-at-end",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    },
+    {
+      "key": "Ofast-compile",
+      "dropped": false,
+      "sha": "81059b9da50d7f5ddab2e004d93a7ec8579429179fd088447f8e5fb9c2da0155"
+    },
+    {
+      "key": "split-compile",
+      "dropped": true,
+      "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119"
+    }
+  ],
+  "config": {
+    "register-usage-level": null,
+    "allow-expensive-optimizations": null,
+    "def-load-cache": null,
+    "def-store-cache": null,
+    "force-load-cache": null,
+    "force-store-cache": "cs",
+    "opt-level": null,
+    "maxrregcount": 231,
+    "regAllocOptLevel": null,
+    "minnctapersm": null,
+    "fmad": null,
+    "disable-optimizer-constants": null,
+    "optimize-float-atomics": null,
+    "dont-merge-basicblocks": null,
+    "return-at-end": null,
+    "Ofast-compile": "mid",
+    "split-compile": null
+  },
+  "sha": "04e25c787c271c98f8d20cbf4d2fe302a473481de0a42d07975f19b70e8f9119",
+  "correct": true,
+  "single": [
+    {
+      "id": 0,
+      "us": [
+        32.31999999999971,
+        32.32100000000082,
+        32.35200000000077,
+        32.32000000000062,
+        32.384000000000015
+      ],
+      "mean_us": 32.33940000000039,
+      "sd_us": 0.028456985082654897,
+      "repeat": 1,
+      "before": "2026/12/16 18:10:36.031, 2745, 46, 117.47, 793",
+      "after": "2026/12/16 18:10:36.263, 2745, 46, 117.47, 793"
+    },
+    {
+      "id": 917,
+      "us": [
+        31.968000000000757,
+        31.77599999999984,
+        31.807999999999993,
+        31.87199999999939,
+        31.807999999999083
+      ],
+      "mean_us": 31.84639999999981,
+      "sd_us": 0.07639895287280815,
+      "repeat": 1,
+      "before": "2026/12/16 18:10:36.031, 2745, 46, 117.47, 793",
+      "after": "2026/12/16 18:10:36.263, 2745, 46, 117.47, 793"
+    },
+    {
+      "id": "simplified",
+      "us": [
+        31.615999999999985,
+        31.774999999999636,
+        31.77599999999984,
+        31.711999999999534,
+        31.808000000000902
+      ],
+      "mean_us": 31.73739999999998,
+      "sd_us": 0.07627450425947531,
+      "repeat": 1,
+      "before": "2026/12/16 18:10:36.031, 2745, 46, 117.47, 793",
+      "after": "2026/12/16 18:10:36.263, 2745, 46, 117.47, 793"
+    }
+  ],
+  "confirmation": [
+    {
+      "id": 0,
+      "us": [
+        32.30675781250011,
+        32.310203125001294,
+        32.312039062498116,
+        32.31671093750174,
+        32.318046875007894
+      ],
+      "mean_us": 32.31275156250183,
+      "sd_us": 0.004654143690286787,
+      "repeat": 128,
+      "before": "2026/12/16 18:10:36.800, 2745, 43, 133.09, 793",
+      "after": "2026/12/16 18:10:38.020, 2745, 44, 164.14, 793"
+    },
+    {
+      "id": 917,
+      "us": [
+        31.811296874999982,
+        31.797976562500708,
+        31.814507812500324,
+        31.79925781249858,
+        31.81399999999212
+      ],
+      "mean_us": 31.807407812498344,
+      "sd_us": 0.00812961745159191,
+      "repeat": 128,
+      "before": "2026/12/16 18:10:36.800, 2745, 43, 133.09, 793",
+      "after": "2026/12/16 18:10:38.020, 2745, 44, 164.14, 793"
+    },
+    {
+      "id": "simplified",
+      "us": [
+        31.81182031249932,
+        31.804226562500844,
+        31.795218749998412,
+        31.81347656249909,
+        31.80026562499279
+      ],
+      "mean_us": 31.80500156249809,
+      "sd_us": 0.007698281075180875,
+      "repeat": 128,
+      "before": "2026/12/16 18:10:36.800, 2745, 43, 133.09, 793",
+      "after": "2026/12/16 18:10:38.020, 2745, 44, 164.14, 793"
+    }
+  ]
+}

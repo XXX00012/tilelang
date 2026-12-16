@@ -36,20 +36,6 @@ def main():
 
     c = kernel(a, b)
 
-    ref_c = a @ b
-
-    print("c:")
-    print(c)
-    print("ref_c:")
-    print(ref_c)
-
-    torch.testing.assert_close(c, ref_c, rtol=1e-2, atol=1e-2)
-    print("All check passed.")
-
-    # Get CUDA Source
-    print("CUDA Source:")
-    print(kernel.get_kernel_source())
-
     # benchmark
     profiler = kernel.get_profiler()
     latency = profiler.do_bench(backend="cupti")

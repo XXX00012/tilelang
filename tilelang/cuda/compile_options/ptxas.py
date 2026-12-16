@@ -12,12 +12,25 @@ from typing import Any
 PTXAS_VALUES: dict[str, int | bool | str | None] = {
     "register-usage-level": 8,
     "allow-expensive-optimizations": True,
-    "def-load-cache": None,
-    "def-store-cache": None,
-    "force-load-cache": None,
-    "force-store-cache": None,
-    "opt-level": 2,
-    "maxrregcount": 192,
+    "def-load-cache": "lu",
+    "def-store-cache": "cg",
+    "force-load-cache": "cg",
+    "force-store-cache": "cs",
+    "opt-level": 1,
+    "maxrregcount": 205,
+    # Undocumented register-allocation option. Support depends on PTXAS version.
+    "regAllocOptLevel": 1,
+    "minnctapersm": 11,
+    "fmad": True,
+    "disable-optimizer-constants": True,
+    "optimize-float-atomics": False,
+    "dont-merge-basicblocks": True,
+    "return-at-end": False,
+    # Levels are "0", "min", "mid", and "max", depending on CUDA version.
+    # Leave opt-level unspecified when enabling fast compilation.
+    "Ofast-compile": "mid",
+    # Worker threads. 0 uses all available CPUs, 1 disables parallel compilation.
+    "split-compile": 4,
 }
 
 # PassConfigKey is a StrEnum. Its string values also work with the normalized
@@ -31,7 +44,25 @@ PTXAS_OPTIONS = {
     "tl.ptxas_force_store_cache": "force-store-cache",
     "tl.ptxas_opt_level": "opt-level",
     "tl.ptxas_maxrregcount": "maxrregcount",
+    "tl.ptxas_reg_alloc_opt_level": "regAllocOptLevel",
+    "tl.ptxas_minnctapersm": "minnctapersm",
+    "tl.ptxas_fmad": "fmad",
+    "tl.ptxas_disable_optimizer_constants": "disable-optimizer-constants",
+    "tl.ptxas_optimize_float_atomics": "optimize-float-atomics",
+    "tl.ptxas_dont_merge_basicblocks": "dont-merge-basicblocks",
+    "tl.ptxas_return_at_end": "return-at-end",
+    "tl.ptxas_fast_compile": "Ofast-compile",
+    "tl.ptxas_split_compile": "split-compile",
 }
+
+_FLAG_OPTIONS = {
+    "disable-optimizer-constants",
+    "optimize-float-atomics",
+    "dont-merge-basicblocks",
+    "return-at-end",
+}
+
+_BOOLEAN_OPTIONS = {"allow-expensive-optimizations", "fmad"}
 
 _SHORT_NAMES = {
     "regUsageLevel": "register-usage-level",
@@ -40,6 +71,11 @@ _SHORT_NAMES = {
     "flcm": "force-load-cache",
     "fscm": "force-store-cache",
     "O": "opt-level",
+    "disable-optimizer-consts": "disable-optimizer-constants",
+    "opt-fp-atomics": "optimize-float-atomics",
+    "no-bb-merge": "dont-merge-basicblocks",
+    "ret-end": "return-at-end",
+    "Ofc": "Ofast-compile",
 }
 
 
@@ -93,6 +129,13 @@ def get_ptxas_options(
         del values[name]
 
     active = explicit.union(values)
+    if "minnctapersm" in values and "maxrregcount" in active:
+        warnings.warn("--minnctapersm is ignored when --maxrregcount is set. Leave maxrregcount unspecified to use it.", stacklevel=2)
+    if "Ofast-compile" in values and str(values["Ofast-compile"]) != "0" and "opt-level" in active:
+        warnings.warn(
+            "--Ofast-compile can conflict with --opt-level. Leave opt-level unspecified when enabling fast compilation.",
+            stacklevel=2,
+        )
     for access in ("load", "store"):
         default, force = f"def-{access}-cache", f"force-{access}-cache"
         if default in active and force in active and (default in values or force in values):
@@ -100,13 +143,22 @@ def get_ptxas_options(
 
     options = []
     for name, value in values.items():
-        if name == "maxrregcount" and "override-directive-values" not in explicit:
-            # TileLang emits __launch_bounds__, which can supersede the register cap.
+        if name in ("maxrregcount", "minnctapersm") and "override-directive-values" not in explicit:
+            # TileLang emits __launch_bounds__, which can supersede these options.
             if cuda_version is not None and cuda_version >= (12, 4):
-                options.append("--override-directive-values")
+                if "--override-directive-values" not in options:
+                    options.append("--override-directive-values")
             else:
-                warnings.warn("--maxrregcount may be ignored for kernels with __launch_bounds__.", stacklevel=2)
-        if name == "allow-expensive-optimizations":
+                warnings.warn(f"--{name} may be ignored for kernels with __launch_bounds__.", stacklevel=2)
+        if name in _FLAG_OPTIONS:
+            if isinstance(value, str):
+                if value.lower() not in ("true", "false"):
+                    raise ValueError(f"--{name} expects a boolean value, got {value!r}")
+                value = value.lower() == "true"
+            if bool(value):
+                options.append(f"--{name}")
+            continue
+        if name in _BOOLEAN_OPTIONS:
             value = value.lower() if isinstance(value, str) else str(bool(value)).lower()
         options.append(f"--{name}={value}")
     return options

@@ -52,6 +52,19 @@ static constexpr const char *kPtxasForceStoreCache =
     "tl.ptxas_force_store_cache";
 static constexpr const char *kPtxasOptLevel = "tl.ptxas_opt_level";
 static constexpr const char *kPtxasMaxRRegCount = "tl.ptxas_maxrregcount";
+static constexpr const char *kPtxasRegAllocOptLevel =
+    "tl.ptxas_reg_alloc_opt_level";
+static constexpr const char *kPtxasMinNCtaPerSM = "tl.ptxas_minnctapersm";
+static constexpr const char *kPtxasFmad = "tl.ptxas_fmad";
+static constexpr const char *kPtxasDisableOptimizerConstants =
+    "tl.ptxas_disable_optimizer_constants";
+static constexpr const char *kPtxasOptimizeFloatAtomics =
+    "tl.ptxas_optimize_float_atomics";
+static constexpr const char *kPtxasDontMergeBasicBlocks =
+    "tl.ptxas_dont_merge_basicblocks";
+static constexpr const char *kPtxasReturnAtEnd = "tl.ptxas_return_at_end";
+static constexpr const char *kPtxasFastCompile = "tl.ptxas_fast_compile";
+static constexpr const char *kPtxasSplitCompile = "tl.ptxas_split_compile";
 static constexpr const char *kDisableVectorize256 = "tl.disable_vectorize_256";
 static constexpr const char *kEnableFP32x2Reduction =
     "tl.enable_fp32x2_reduction";
