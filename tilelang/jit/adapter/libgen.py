@@ -2,6 +2,7 @@ from __future__ import annotations
 import ctypes
 import logging
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,7 @@ from tilelang.contrib.nvcc import (
     format_target_code_for_gencode,
     get_cuda_library_dirs,
     get_nvcc_compiler,
+    get_nvcc_version,
     get_target_arch_and_code,
 )
 from tilelang.contrib.rocm import find_hipcc, find_rocm_path, get_rocm_arch
@@ -61,17 +63,15 @@ class LibraryGenerator:
         verbose = self.verbose
         extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
         if is_cuda_target(target):
+            from tilelang.cuda.compile_options import get_cuda_compile_flags
             from tilelang.env import CUTLASS_INCLUDE_DIR
 
             _lib_ext = ".dll" if sys.platform == "win32" else ".so"
             src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
             libpath = src.name.replace(".cu", _lib_ext)
 
-            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
-
-            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
-            if ptxas_usage_level is not None:
-                ptxas_usage_level = int(ptxas_usage_level)
+            flags = get_cuda_compile_flags(self.pass_configs, cuda_version=get_nvcc_version(), compile_flags=self.compile_flags)
+            extra_compile_options = [token for flag in flags for token in shlex.split(str(flag))]
             cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
             target_arch, target_code = get_target_arch_and_code(target)
             gencode_code = format_target_code_for_gencode(target_code)
@@ -109,10 +109,6 @@ class LibraryGenerator:
                 command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
             else:
                 command += ["--compiler-options", "-fPIC"]
-            if enable_fast_math:
-                command += ["--use_fast_math"]
-            if ptxas_usage_level is not None:
-                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
             if self.verbose:
                 command += ["--ptxas-options=--verbose"]
             command += [

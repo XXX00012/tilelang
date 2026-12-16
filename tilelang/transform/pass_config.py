@@ -96,9 +96,31 @@ class PassConfigKey(StrEnum):
         if enabled, --use_fast_math will be passed to nvcc
     """
 
+    # Per-kernel overrides for tilelang.cuda.compile_options.ptxas.PTXAS_VALUES.
+    # Explicit PTXAS flags in compile_flags take precedence over these keys.
     TL_PTXAS_REGISTER_USAGE_LEVEL = "tl.ptxas_register_usage_level"
-    """The PTXAS register usage level in [0, 10], which controls the
-    aggressiveness of optimizations that affect register usage. Default: None"""
+    """Control how aggressively PTXAS uses registers for optimizations (0 to 10)."""
+
+    TL_PTXAS_ALLOW_EXPENSIVE_OPTIMIZATIONS = "tl.ptxas_allow_expensive_optimizations"
+    """Allow PTXAS to perform optimizations with high compilation cost."""
+
+    TL_PTXAS_DEF_LOAD_CACHE = "tl.ptxas_def_load_cache"
+    """Set the default cache modifier for global and generic loads."""
+
+    TL_PTXAS_DEF_STORE_CACHE = "tl.ptxas_def_store_cache"
+    """Set the default cache modifier for global and generic stores."""
+
+    TL_PTXAS_FORCE_LOAD_CACHE = "tl.ptxas_force_load_cache"
+    """Force the cache modifier for global and generic loads."""
+
+    TL_PTXAS_FORCE_STORE_CACHE = "tl.ptxas_force_store_cache"
+    """Force the cache modifier for global and generic stores."""
+
+    TL_PTXAS_OPT_LEVEL = "tl.ptxas_opt_level"
+    """Set the PTXAS optimization level independently of the host compiler."""
+
+    TL_PTXAS_MAXRREGCOUNT = "tl.ptxas_maxrregcount"
+    """Request a per-thread register limit, overriding launch bounds where supported."""
 
     TL_CUDA_COMPILER = "tl.cuda_compiler"
     """CUDA device compiler for the TVM-FFI execution backend: "nvcc" or "nvrtc".

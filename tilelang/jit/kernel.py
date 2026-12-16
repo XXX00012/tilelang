@@ -395,7 +395,8 @@ class JITKernel(Generic[_P, _T]):
                 device_mod=artifact.device_mod,
                 device_kernel_source=artifact.kernel_source,
                 verbose=self.verbose,
-                pass_configs=pass_configs,
+                # The adapter combines the original configs with compile_flags once.
+                pass_configs=self.pass_configs,
                 compile_flags=compile_flags,
             )
         elif execution_backend == "torch":
@@ -910,11 +911,14 @@ class JITKernel(Generic[_P, _T]):
         """
         if not is_cuda_target(self.target):
             raise ValueError("SASS is only available for CUDA targets.")
+        from tilelang.cuda.compile_options import get_cuda_compile_flags
+
         code = self.get_kernel_source()
         if verbose is None:
             verbose = self.verbose
+        flags = get_cuda_compile_flags(self.pass_configs, cuda_version=tl_nvcc.get_nvcc_version(), compile_flags=self.compile_flags)
         with self.target:
-            return tl_nvcc.get_sass_from_source(code, compile_flags=self.compile_flags, verbose=verbose)
+            return tl_nvcc.get_sass_from_source(code, compile_flags=flags, verbose=verbose)
 
     def show_sass(self) -> None:
         """

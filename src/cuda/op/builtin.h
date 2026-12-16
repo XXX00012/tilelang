@@ -43,6 +43,15 @@ static constexpr const char *kEnableAutoWarpSpecialization =
 static constexpr const char *kDisableTMALower = "tl.disable_tma_lower";
 static constexpr const char *kPtxasRegisterUsageLevel =
     "tl.ptxas_register_usage_level";
+static constexpr const char *kPtxasAllowExpensiveOptimizations =
+    "tl.ptxas_allow_expensive_optimizations";
+static constexpr const char *kPtxasDefLoadCache = "tl.ptxas_def_load_cache";
+static constexpr const char *kPtxasDefStoreCache = "tl.ptxas_def_store_cache";
+static constexpr const char *kPtxasForceLoadCache = "tl.ptxas_force_load_cache";
+static constexpr const char *kPtxasForceStoreCache =
+    "tl.ptxas_force_store_cache";
+static constexpr const char *kPtxasOptLevel = "tl.ptxas_opt_level";
+static constexpr const char *kPtxasMaxRRegCount = "tl.ptxas_maxrregcount";
 static constexpr const char *kDisableVectorize256 = "tl.disable_vectorize_256";
 static constexpr const char *kEnableFP32x2Reduction =
     "tl.enable_fp32x2_reduction";

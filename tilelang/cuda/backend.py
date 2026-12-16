@@ -13,6 +13,7 @@ from tilelang.env import env
 from tilelang.transform import PassConfigKey
 
 from . import codegen, execution_backend, pipeline
+from .compile_options import get_cuda_compile_flags, ptxas
 
 _CUDA_GLOBAL_KERNEL_PATTERN = re.compile(r'(?:extern\s+"C"\s+)?__global__\s+void\s+(?:__launch_bounds__\([^\)]*\)\s+)?(\w+)')
 
@@ -72,6 +73,18 @@ def _cuda_compiler_module(execution_backend: str = "tvm_ffi", pass_config: Mappi
     raise ValueError(f"Unsupported CUDA compiler {compiler!r}; expected 'nvcc' or 'nvrtc'")
 
 
+def _cuda_toolchain_stamp(execution_backend: str, pass_config: Mapping[str, object]) -> dict[str, str]:
+    # Kernel cache lookup precedes device compilation, so it cannot see the
+    # final option list. Include defaults that aren't already in pass_config.
+    stamp = _cuda_compiler_module(execution_backend, pass_config).toolchain_stamp()
+    defaults = {
+        key: str(ptxas.PTXAS_VALUES[name])
+        for key, name in ptxas.PTXAS_OPTIONS.items()
+        if key not in pass_config and ptxas.PTXAS_VALUES[name] is not None
+    }
+    return {**stamp, **defaults}
+
+
 def tilelang_callback_cuda_compile(code, target, pass_config=None):
     from tilelang.cache.cuda_binary_cache import CUDABinaryCache
 
@@ -81,6 +94,7 @@ def tilelang_callback_cuda_compile(code, target, pass_config=None):
     target_arch, target_code = nvcc.get_target_arch_and_code(target)
     target_code_list = nvcc.get_target_code_list(target_code)
     if compiler_module is nvcc:
+        cuda_version = nvcc.get_nvcc_version()
         gencode_code = nvcc.format_target_code_for_gencode(target_code)
         if gencode_code is None:
             arch = [f"-arch=sm_{target_arch}"]
@@ -89,20 +103,13 @@ def tilelang_callback_cuda_compile(code, target, pass_config=None):
     else:
         if target_code_list and target_code_list != [f"sm_{target_arch}"]:
             raise ValueError("NVRTC requires a single code target matching the CUDA target arch")
+        cuda_version = compiler_module.get_nvrtc_version()
         arch = target_arch
     compile_format = "fatbin" if len(target_code_list) > 1 else "cubin"
 
-    options = compiler_module.default_compile_options(cfg.get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
-    enable_fast_math = bool(cfg.get(PassConfigKey.TL_ENABLE_FAST_MATH, False))
-    ptxas_usage_level = cfg.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
-    if ptxas_usage_level is not None:
-        ptxas_usage_level = int(ptxas_usage_level)
-
+    flags = get_cuda_compile_flags(cfg, cuda_version=cuda_version)
+    options = compiler_module.default_compile_options(flags)
     verbose = env.get_default_verbose()
-    if enable_fast_math:
-        options.append("--use_fast_math")
-    if ptxas_usage_level is not None:
-        options.append(f"--ptxas-options=--register-usage-level={ptxas_usage_level}")
     if verbose:
         options.append("--ptxas-options=--verbose")
         options.append("-w")
@@ -139,7 +146,7 @@ BACKEND = register_backend(
             )
         },
         execution_backends=execution_backend.CUDA_EXECUTION_BACKENDS,
-        toolchain_stamp=lambda backend, cfg: _cuda_compiler_module(backend, cfg).toolchain_stamp(),
+        toolchain_stamp=_cuda_toolchain_stamp,
         host_codegens=STANDARD_HOST_CODEGENS,
         callbacks={
             "tilelang_callback_cuda_validate": tilelang_callback_cuda_validate,

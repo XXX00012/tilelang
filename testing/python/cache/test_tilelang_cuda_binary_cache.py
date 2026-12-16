@@ -46,9 +46,11 @@ def test_kernel_cache_namespace_includes_host_platform(monkeypatch):
 def test_cuda_binary_cache_hit_skips_nvcc_compile(monkeypatch, tmp_path):
     _set_cache_dirs(monkeypatch, tmp_path)
     from tilelang.cuda import backend as cuda_backend
+    from tilelang.cuda.compile_options import ptxas
 
     monkeypatch.setattr(env, "TILELANG_KERNEL_CACHE_USE_LIB_STAMP", "0")
     monkeypatch.setattr(cuda_backend.nvcc, "get_nvcc_version", lambda: (13, 0, 88))
+    monkeypatch.setitem(ptxas.PTXAS_VALUES, "opt-level", 2)
 
     compile_calls = []
 
@@ -80,8 +82,18 @@ def test_cuda_binary_cache_hit_skips_nvcc_compile(monkeypatch, tmp_path):
     # first compiles, second hits; third compiles (new options), fourth hits
     assert len(compile_calls) == 2
     assert compile_calls[0][3] != compile_calls[1][3]
+    assert "--ptxas-options=--opt-level=2" in compile_calls[0][3]
+
+    # File defaults are absent from pass_configs but affect both cache layers.
+    context = create_backend_context(target, execution_backend="tvm_ffi")
+    stamp = context.toolchain_stamp()
+    monkeypatch.setitem(ptxas.PTXAS_VALUES, "opt-level", 1)
+    assert context.toolchain_stamp() != stamp
+    cuda_backend.tilelang_callback_cuda_compile(source, target)
+    assert len(compile_calls) == 3
+    assert "--ptxas-options=--opt-level=1" in compile_calls[2][3]
     cache_files = list((tmp_path / "cache").glob("*/cuda-binaries/*/kernel.cubin"))
-    assert len(cache_files) == 2
+    assert len(cache_files) == 3
     for cache_file in cache_files:
         assert cache_file.read_bytes() == b"fake-cubin"
         assert (cache_file.parent / "metadata.json").is_file()

@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 
 if is_nvrtc_available:
     import cuda.bindings.driver as cuda
-    from tilelang.contrib.nvrtc import compile_cuda, default_compile_options
+    from tilelang.contrib.nvrtc import compile_cuda, default_compile_options, get_nvrtc_version
 else:
     raise ImportError(NVRTC_UNAVAILABLE_MESSAGE)
 
@@ -166,10 +166,13 @@ class NVRTCLibraryGenerator(LibraryGenerator):
         target = self.target
         verbose = self.verbose
         if is_cuda_target(target):
+            from tilelang.cuda.compile_options import get_cuda_compile_flags
+
             src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)
             libpath = src.name.replace(".cu", ".cubin")
 
-            options = default_compile_options(self.compile_flags)
+            flags = get_cuda_compile_flags(self.pass_configs, cuda_version=get_nvrtc_version(), compile_flags=self.compile_flags)
+            options = default_compile_options(flags)
             cubin_bytes = compile_cuda(self.lib_code, target_format="cubin", options=options, verbose=verbose)
             with open(libpath, "wb") as f:
                 f.write(cubin_bytes)

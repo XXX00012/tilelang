@@ -84,6 +84,7 @@ class NVRTCKernelAdapter(BaseKernelAdapter):
         self.lib_generator = NVRTCLibraryGenerator(self.target, self.verbose)
         self.lib_generator.update_lib_code(self.device_kernel_source)
         self.lib_generator.update_host_func(self.host_func)
+        self.lib_generator.assign_pass_configs(pass_configs)
         self.lib_generator.assign_compile_flags(compile_flags)
         self.lib_generator.compile_lib()
         self.lib_generator.load_lib()
@@ -144,6 +145,7 @@ class NVRTCKernelAdapter(BaseKernelAdapter):
         adapter.target = Target(determine_target(target))
         adapter.verbose = verbose
         adapter.lib_generator = NVRTCLibraryGenerator(adapter.target, adapter.verbose)
+        adapter.lib_generator.assign_pass_configs(pass_configs)
         adapter.lib_generator.assign_compile_flags(compile_flags)
         adapter.lib_generator.load_lib(lib_path=kernel_lib_path)
         adapter.libpath = adapter.lib_generator.libpath

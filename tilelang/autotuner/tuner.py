@@ -154,6 +154,7 @@ class AutoTuner:
     def __init__(self, fn: Callable, configs):
         self.fn = fn
         self.configs = configs
+        self._backend_context = None
         self.jit_compile = None
         self.jit_elaborate = None
 
@@ -226,6 +227,7 @@ class AutoTuner:
         from tilelang.backend.module import create_backend_context
 
         backend_context = create_backend_context(target, target_host, execution_backend)
+        self._backend_context = backend_context
 
         self.compile_args = CompileArgs(
             out_idx=out_idx,
@@ -382,6 +384,12 @@ class AutoTuner:
             "compile_args": hash(self.compile_args),
             "profile_args": hash(self.profile_args),
         }
+        # A cached tuning result includes a compiled kernel. Track the same
+        # compiler defaults as the kernel cache, including CUDA PTXAS settings.
+        if self._backend_context is not None:
+            toolchain = self._backend_context.toolchain_stamp(self.compile_args.pass_configs)
+            if toolchain:
+                key_data["toolchain"] = toolchain
         # Sort keys to ensure consistency
         key_string = json.dumps(key_data, sort_keys=True)
         return hashlib.sha256(key_string.encode()).hexdigest()
