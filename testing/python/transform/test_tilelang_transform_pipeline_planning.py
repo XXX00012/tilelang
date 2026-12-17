@@ -669,7 +669,8 @@ def test_pipeline_planning_recognizes_parallel_bufferstore_copy_stages():
     assert async_groups == [0, 0, -1]
 
 
-def test_pipeline_planning_marks_async_producers_per_statement():
+@pytest.mark.parametrize("instruction,expected_producers", [(None, [1, 1, 0]), ("sync", [0, 1, 0]), ("tma", [0, 1, 0])])
+def test_pipeline_planning_marks_async_producers_per_statement(instruction, expected_producers):
     @T.prim_func
     def before(A: T.Tensor((1024, 32), T.float32), B: T.Tensor((32, 1024), T.float32), C: T.Tensor((1024, 1024), T.float32)):
         with T.Kernel(8, 8, threads=128) as (bx, by):
@@ -680,7 +681,7 @@ def test_pipeline_planning_marks_async_producers_per_statement():
             T.clear(C_local)
 
             for ko in T.Pipelined(32, num_stages=3):
-                T.copy(A[by * 128, ko * 32], A_shared)
+                T.copy(A[by * 128, ko * 32], A_shared, annotations={} if instruction is None else {"prefer_instruction": instruction})
                 T.copy(B[ko * 32, bx * 128], B_shared)
                 T.gemm(A_shared, B_shared, C_local)
 
@@ -696,8 +697,8 @@ def test_pipeline_planning_marks_async_producers_per_statement():
     async_producers = [int(v) for v in anno["software_pipeline_async_producers"]]
     async_groups = [int(v) for v in anno["software_pipeline_async_producer_groups"]]
     async_stages = [int(v) for v in anno["software_pipeline_async_stages"]]
-    assert async_producers == [1, 1, 0]
-    assert async_groups == [0, 0, -1]
+    assert async_producers == expected_producers
+    assert async_groups == [0 if producer else -1 for producer in expected_producers]
     assert async_stages == [0]
 
 

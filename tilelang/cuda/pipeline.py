@@ -68,6 +68,7 @@ def _module_has_shared_barrier(mod: IRModule) -> bool:
 def CUDAPassPipelineBodyPrologue(mod: IRModule, target: Target) -> IRModule:
     mod = tirx.transform.BindTarget(target)(mod)
     mod = tilelang.transform.MaterializeKernelLaunch(lower_thread_binding=True, default_threads=128)(mod)
+    mod = tilelang.cuda.transform.ApplyScheduleConfig()(mod)
     # Record body-bound global bases before optional let inlining obscures
     # their provenance. CopyAnalysis consumes this marker for every lowering
     # path, independently of whether warp specialization is enabled.
@@ -280,7 +281,7 @@ def CUDAPassPipelineBody(mod: IRModule, target: Target) -> IRModule:
 
     mod = tilelang.transform.MergeIfStmt()(mod)
 
-    if allow_warp_specialized(pass_ctx=pass_ctx, target=target):
+    if allow_warp_specialized(pass_ctx=pass_ctx, target=target) or pass_ctx.config.get("tl.disable_warp_group_reg_alloc", False):
         mod = tilelang.cuda.transform.AnnotateWarpGroupRegAlloc()(mod)
 
     mod = tilelang.transform.MakePackedAPI()(mod)

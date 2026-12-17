@@ -375,10 +375,11 @@ def test_pipeline_explicit_gemm_mbar_uses_logical_epoch(num_stages):
     assert tvm.arith.Analyzer().can_prove_equal(phases[0], expected)
 
 
-def test_async_pipeline_does_not_mark_non_cp_async_compatible_copy():
+@pytest.mark.parametrize("dtype,instruction", [(T.bfloat16, None), (T.float32, "sync"), (T.float32, "tma")])
+def test_async_pipeline_does_not_mark_non_cp_async_compatible_copy(dtype, instruction):
     @T.prim_func
     def before(
-        A: T.Tensor((16, 16), T.bfloat16),
+        A: T.Tensor((16, 16), dtype),
         C: T.Tensor((16, 16), T.float32),
     ):
         for tx in T.thread_binding(0, 16, thread="threadIdx.x"):
@@ -394,7 +395,7 @@ def test_async_pipeline_does_not_mark_non_cp_async_compatible_copy():
                     "software_pipeline_async_producer_groups": [0, -1],
                 },
             ):
-                T.copy(A[tx, i : i + 1], S[tx, 0:1])
+                T.copy(A[tx, i : i + 1], S[tx, 0:1], annotations={} if instruction is None else {"prefer_instruction": instruction})
                 C[tx, i] = S[tx, 0]
 
     mod = tvm.IRModule.from_expr(before.with_attr("global_symbol", "main"))

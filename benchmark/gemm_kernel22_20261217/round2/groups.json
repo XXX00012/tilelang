@@ -1,0 +1,1832 @@
+{
+  "ccb1546db5f776e6": {
+    "instructions_sha256_prefix": "79ba220fd930903e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/378c69208a5e3ad358a4e50266c1f34ed89be6db91ad857fb1145174225a4ca3/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:186 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "5b9afbd631518683": {
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/2a1a6e087e15635e364623a5de1ee5d5b60f5760c9a5cccf84d9b7e6e50630fd/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "04f4621fe391b4be": {
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/6ecaa455165df699305b9ffef8f4bc93ab8cb005d3a52a1bdb329f13b2f4c3e1/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "6fec6294625af240": {
+    "instructions_sha256_prefix": "efd18a9a5a2d4bcc",
+    "instruction_bytes": 52864,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/f8f7a6400e0ec704a8bbaa7e2724f7c431a70b8d520e4c552198414ed47135c9/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "a34816b5ed6f343b": {
+    "instructions_sha256_prefix": "3a8ebd4896a5af92",
+    "instruction_bytes": 106496,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/f0323d6779e9ec38c73dec79cd3dd9dd4ead07ad30aad2620e7e3e2d5b86eb29/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "090213d609cac45d": {
+    "instructions_sha256_prefix": "08cb9c3d8326eb1e",
+    "instruction_bytes": 52864,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/946d21b5e3a5c4c8082eebf3eb461bfa907d09b276d13c54575b4d9bf750ab2d/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "a510b200dcee4971": {
+    "instructions_sha256_prefix": "50c6c176d562a2d1",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/a237e152ca33c1e176e0315766c49e5f39abde57ab57133b2e6bea610723a70c/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:190 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "c78262e5d74cdb78": {
+    "instructions_sha256_prefix": "de00d396e9236029",
+    "instruction_bytes": 104064,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/cc74edf76c176e43efd98786bfd28e38f2e957127c9ebac960b3d9709e2d6f1e/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "a4f41a219f12db87": {
+    "instructions_sha256_prefix": "de00d396e9236029",
+    "instruction_bytes": 104064,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/46bb0fb56dacf3a932dcf041231bd97a1ceb5fdf80f0b3640238a61e34c89acd/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "06138ef627b01bfb": {
+    "instructions_sha256_prefix": "08cb9c3d8326eb1e",
+    "instruction_bytes": 52864,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/dd22ab77bf90830c13977f9bde00a1b70e523c8b4d23203ad739c1fa5740d189/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "c05b6adbc173d767": {
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/860c3887a8743a9911929a117ebf6e90ce76e97e6f0ff09f7749d49f6a5e8a7f/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "15bb27927d21e73f": {
+    "instructions_sha256_prefix": "50c6c176d562a2d1",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/c14bf675aab29792a5a4ba32f4783031129eca45f7c0e8ab9b253575bd7b31e1/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:190 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "6447ab0efef0ebbc": {
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/9dbf906f2b400cf620c8e839afca4ab94690afc7276e1956ed50b98c1d0224f1/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "73d0ad4ce43a1aa4": {
+    "instructions_sha256_prefix": "3545c2c2909f6f4c",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/be7ca83b02098506f9c66b01ad5f0aa833bd65103431e5ce4f5d80efa613dcde/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "2a4d9ead46fc5c1e": {
+    "instructions_sha256_prefix": "79ba220fd930903e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/db87beab0db04f8d43a1458f78a2b6b802dfa4811a92814d4b8553ece092604e/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:186 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "4005d0460bdf5180": {
+    "instructions_sha256_prefix": "3545c2c2909f6f4c",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/2e8fb3b691d33869da11346eca2d1f7d1d5cdebf50dd87fc6c014f18c62d9092/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "618e0526087bcf6f": {
+    "instructions_sha256_prefix": "91579eacc9f23787",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/47ec9c9c12472ff86b5f6a6d8111a6808302d65713e19e0bae001bde0df48636/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "eb0312dd3db44a4a": {
+    "instructions_sha256_prefix": "f73643f901ee81b0",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/9b93ab1bf99a18a8be468453fe0258282d24428bfe600e2d2e006550ee9cc8f4/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "f993d19743c13abf": {
+    "instructions_sha256_prefix": "f73643f901ee81b0",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/97ce0ad7dcd5a3d0fc4ca58f67fc0ab75857c9dd880c1801124acac417c1b4f4/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "fae28a0bb00ed8b2": {
+    "instructions_sha256_prefix": "541b4c9186df62e6",
+    "instruction_bytes": 52864,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/faf38b3609d9d5de9f83ecfd16a25e5cd9928627f643344c0681a47a2885bd32/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "1db7500c32a26423": {
+    "instructions_sha256_prefix": "6fe56b6114bef8a4",
+    "instruction_bytes": 104064,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/1e53c90213f78fad3aaab475712cdaab76fc8f98cebb12a93f9e658105a6c24f/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:180 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "9facdacc5ec84207": {
+    "instructions_sha256_prefix": "68645ea5e13ed544",
+    "instruction_bytes": 56576,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/9df052864df0e0ca79d643b9a8d2a9e40ecc9e9cd2e29b22117609815b734bf0/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "e6e86b54dc208085": {
+    "instructions_sha256_prefix": "a5a577fd1310fb2f",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/486ecd3d2622347739b338cf19899e70b007703893d7c6bc0ceeab6f7c31fe03/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "33c36aa6544ee406": {
+    "instructions_sha256_prefix": "91579eacc9f23787",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/b4396cf06adb1c4cdcac01598c6a789a5accdd95ba1a7ffc69668acf7e7630cd/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "3d885582b7673743": {
+    "instructions_sha256_prefix": "43bb453832d13835",
+    "instruction_bytes": 106496,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/06943d734c8438812213e402dcbc3956105ca235e46c1c05295c0916b4824635/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "47e6a2d338dcf8f0": {
+    "instructions_sha256_prefix": "50c6c176d562a2d1",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/5a4eebb1da5d985f33ebbe7dd093c57bf8d3c03941275dd44b17d0752423d1de/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:190 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "06881da1084d2bdc": {
+    "instructions_sha256_prefix": "50c6c176d562a2d1",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/47b8872bc12634fa824572cc9ec5368f7fc0e8925c9e9e0e721863bb99686a36/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:190 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "40f65e66ccca6b94": {
+    "instructions_sha256_prefix": "088324659c4a14bb",
+    "instruction_bytes": 52864,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/4ede67d0adae79d110a6ed292b2f4a035ba420376227adc40167d285155c8283/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "b961038fcb082b72": {
+    "instructions_sha256_prefix": "088324659c4a14bb",
+    "instruction_bytes": 52864,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/652237485684dff40851673294effabca0032c867d118bb10f5721d844f97dac/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "5314c514bae2e73e": {
+    "instructions_sha256_prefix": "3a8ebd4896a5af92",
+    "instruction_bytes": 106496,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/a633e675574f0ae39601e110b8d742353675eb349e74eb86c7e0c679db340746/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  }
+}

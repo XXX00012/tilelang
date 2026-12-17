@@ -1,0 +1,132 @@
+{
+  "algorithm": "categorical Gaussian process Bayesian optimization, expected improvement and GP-UCB with rotating copy/vectorization/synchronization strata",
+  "seed": 883941,
+  "new_config_budget": 2048,
+  "batches": 64,
+  "batch_size": 32,
+  "training_limit": 512,
+  "compile_workers": 24,
+  "space": {
+    "disable_warp_specialized": [
+      false,
+      true
+    ],
+    "enable_auto_warp_specialization": [
+      null,
+      "role_based"
+    ],
+    "use_async_copy": [
+      true,
+      false
+    ],
+    "layout_cost_model": [
+      null,
+      "io-aware",
+      "register-count"
+    ],
+    "enable_async_copy": [
+      true,
+      false
+    ],
+    "disable_wgmma": [
+      false,
+      true
+    ],
+    "disable_vectorize": [
+      false,
+      true
+    ],
+    "disable_vectorize_256": [
+      false,
+      true
+    ],
+    "enable_lower_ldgstg": [
+      true,
+      false
+    ],
+    "enable_lower_ldgstg_predicated": [
+      false,
+      true
+    ],
+    "enable_fp32x2_reduction": [
+      true,
+      false
+    ],
+    "reducer_force_baseline": [
+      false,
+      true
+    ],
+    "enable_aggressive_shared_memory_merge": [
+      false,
+      true
+    ],
+    "disable_shared_memory_reuse": [
+      false,
+      true
+    ],
+    "merge_static_smem": [
+      null,
+      true,
+      false
+    ],
+    "storage_rewrite_detect_inplace": [
+      false,
+      true
+    ],
+    "disable_loop_unswitching": [
+      false,
+      true
+    ],
+    "loop_unswitching_allow_non_trivial_else": [
+      false,
+      true
+    ],
+    "config_index_bitwidth": [
+      32,
+      64,
+      null
+    ],
+    "disable_shuffle_elect": [
+      false,
+      true
+    ],
+    "disable_thread_storage_sync": [
+      false,
+      true
+    ],
+    "disable_safe_memory_legalize": [
+      false,
+      true
+    ]
+  },
+  "stratum_keys": [
+    "use_async_copy",
+    "enable_async_copy",
+    "disable_vectorize",
+    "disable_thread_storage_sync"
+  ],
+  "source_sha256": {
+    "examples/gemm/example_gemm.py": "99659838e85f03e5d8c6f9a7f0250b98849ca3f07b5c50e2009b53321f10b36a",
+    "tilelang/cuda/compile_options/ptxas.py": "de559e2c248aa380ec0acc9a6250e32644adb218d8cd459e059bbb5467856f4c",
+    "tilelang/cuda/compile_options/tir.py": "479078294e04f52ad4c51356edad073ea9863066c9c0c04ee81f7cf003c326eb",
+    "tilelang/cuda/compile_options/kernel.py": "844633e21eccdd51a1e9a93b0f9bf6a80a7f9b70d879a504958a618bd5ad0d81"
+  },
+  "started": "2026-12-17 18:13:36 +0800",
+  "resumed": "2026-12-17 18:18:26 +0800",
+  "restart_reason": "Increased CPU compiler workers from 8 to 16. Completed results were retained. The stopped process signaled inside CUPTI shutdown and crashed. The unfinished observation was discarded and will be re-evaluated.",
+  "scheduler": "asynchronous CPU precompilation with serialized GPU validation and CUPTI timing",
+  "pending_limit": 80,
+  "pending_acquisition": "Kriging believer predictions are used only for pending acquisition points, never recorded as measured observations",
+  "async_started": "2026-12-17 18:25:53 +0800",
+  "finished": "2026-12-17 18:48:31 +0800",
+  "total_unique_configurations": 2185,
+  "final_command_runs": 18,
+  "final_command_disable_cache": true,
+  "unchanged_sources_verified": {
+    "examples/gemm/example_gemm.py": "99659838e85f03e5d8c6f9a7f0250b98849ca3f07b5c50e2009b53321f10b36a",
+    "tilelang/cuda/compile_options/ptxas.py": "de559e2c248aa380ec0acc9a6250e32644adb218d8cd459e059bbb5467856f4c",
+    "tilelang/cuda/compile_options/tir.py": "479078294e04f52ad4c51356edad073ea9863066c9c0c04ee81f7cf003c326eb",
+    "build/lib/libtilelang.so": "c7e04c88521fb431c716dfadb1fb18af1d906f730907d3136d3ab419feb8e688",
+    "build/lib/libtvm_compiler.so": "25b7c1ec8ee07640342c2ca9680399d3a4c6891e46955a8bc48656345d2dd487"
+  }
+}

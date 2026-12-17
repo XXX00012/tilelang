@@ -1,0 +1,12 @@
+{
+  "num_stages": 6,
+  "coalesced_width": 8,
+  "prefer_instruction": "cp_async",
+  "disable_tma": false,
+  "eviction_policy": "evict_first",
+  "gemm_warp_policy": 2,
+  "disable_warp_group_reg_alloc": true,
+  "auto_ws_max_blocks_per_sm": 2,
+  "auto_ws_auxiliary_registers": 40,
+  "auto_ws_cp_async_load_registers": 24
+}

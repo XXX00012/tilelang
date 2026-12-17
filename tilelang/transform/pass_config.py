@@ -90,6 +90,18 @@ class PassConfigKey(StrEnum):
     """Name of the automatic warp-specialization scheduler to run (e.g.
     "role_based"). Default: unset (disabled)."""
 
+    # CUDA scheduling overrides managed by cuda.compile_options.schedule.
+    TL_NUM_STAGES = "tl.num_stages"
+    TL_COALESCED_WIDTH = "tl.coalesced_width"
+    TL_PREFER_INSTRUCTION = "tl.prefer_instruction"
+    TL_DISABLE_TMA = "tl.disable_tma"
+    TL_EVICTION_POLICY = "tl.eviction_policy"
+    TL_GEMM_WARP_POLICY = "tl.gemm_warp_policy"
+    TL_DISABLE_WARP_GROUP_REG_ALLOC = "tl.disable_warp_group_reg_alloc"
+    TL_AUTO_WS_MAX_BLOCKS_PER_SM = "tl.auto_ws_max_blocks_per_sm"
+    TL_AUTO_WS_AUXILIARY_REGISTERS = "tl.auto_ws_auxiliary_registers"
+    TL_AUTO_WS_CP_ASYNC_LOAD_REGISTERS = "tl.auto_ws_cp_async_load_registers"
+
     TL_ENABLE_FAST_MATH = "tl.enable_fast_math"
     """
         Enable fast math optimization. Default: False
@@ -159,12 +171,6 @@ class PassConfigKey(StrEnum):
 
     Available levels depend on the CUDA version. Leave opt-level unspecified
     when enabling fast compilation.
-    """
-
-    TL_PTXAS_SPLIT_COMPILE = "tl.ptxas_split_compile"
-    """Set the PTXAS worker thread count.
-
-    A value of 0 uses all available CPUs, and 1 disables parallel compilation.
     """
 
     TL_CUDA_COMPILER = "tl.cuda_compiler"
@@ -488,6 +494,9 @@ def normalize_pass_configs(pass_configs: dict[str | PassConfigKey, Any] | None) 
     """Canonicalize known pass-config keys, apply environment-variable
     defaults, and emit compatibility warnings."""
     from tilelang.env import env, parse_int_level
+    from tilelang.cuda.compile_options.kernel import get_kernel_options
+    from tilelang.cuda.compile_options.schedule import SCHEDULE_OPTIONS, get_schedule_options
+    from tilelang.cuda.compile_options.tir import get_tir_options
 
     normalized: dict[str, Any] = {}
     warned_keys: set[str] = set()
@@ -500,6 +509,24 @@ def normalize_pass_configs(pass_configs: dict[str | PassConfigKey, Any] | None) 
         if normalized_key in _DEPRECATED_PASS_CONFIG_MESSAGES and normalized_key not in warned_keys:
             warnings.warn(_DEPRECATED_PASS_CONFIG_MESSAGES[normalized_key], DeprecationWarning, stacklevel=3)
             warned_keys.add(normalized_key)
+
+    # Inject the centrally managed initial-TIR defaults before the config is
+    # used for lowering or cache-key construction. The helper preserves every
+    # explicit value, including partial nested ``tl.Simplify`` and
+    # ``tl.UnrollLoop`` dictionaries.
+    normalized.update(get_tir_options(normalized))
+
+    # Inject compiler-wide defaults for options that affect generated kernel
+    # code. Explicit pass_configs values take precedence, and None-valued
+    # defaults leave the existing pass or environment default in effect.
+    normalized.update(get_kernel_options(normalized))
+
+    # Scheduling defaults must participate in cache identity as well as lowering.
+    # None-valued entries are unspecified, including during repeated normalization.
+    normalized.update(get_schedule_options(normalized))
+    for key in SCHEDULE_OPTIONS:
+        if key in normalized and normalized[key] is None:
+            del normalized[key]
 
     # Environment-derived defaults; an explicit pass_configs entry wins.
     layout_cost_model = env.get_default_layout_cost_model()

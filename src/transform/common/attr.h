@@ -29,6 +29,9 @@ inline bool IsDeviceMainBlock(const tirx::SBlockNode *node) {
 // backend pipeline decides what the launch means (MaterializeKernelLaunch).
 
 namespace attr {
+// Retain T.Pipelined identity even when its initial pipeline depth is zero.
+constexpr const char *kPipelined = "tl.pipelined";
+
 // Attributes to mark CUDA sync calls
 constexpr const char *kHasTriggerLaunch = "has_cuda_pdl_trigger";
 constexpr const char *kHasGridSync = "has_cuda_pdl_sync";

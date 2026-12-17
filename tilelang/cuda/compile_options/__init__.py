@@ -8,6 +8,8 @@ from typing import Any
 from tilelang.transform import PassConfigKey
 
 from . import ptxas
+from . import schedule as schedule
+from . import tir as tir
 
 
 def get_cuda_compile_flags(

@@ -189,6 +189,63 @@ def test_disk_cache_with_postproc(clean_cache_env, backend):
 
 
 @tilelang.testing.requires_cuda
+@pytest.mark.parametrize("backend", ["tvm_ffi"])
+@pytest.mark.parametrize("instruction", ["sync", "cp_async"])
+def test_schedule_defaults_invalidate_kernel_cache(clean_cache_env, monkeypatch, backend, instruction):
+    """Managed pipeline defaults must affect compilation and disk cache identity."""
+    from tilelang.cuda.compile_options.schedule import SCHEDULE_VALUES
+
+    counter = PostProcCounter()
+    counter.register_callback(backend)
+    monkeypatch.setitem(SCHEDULE_VALUES, "prefer_instruction", instruction)
+    monkeypatch.setitem(SCHEDULE_VALUES, "disable_tma", True)
+
+    @T.prim_func
+    def kernel(A: T.Tensor((4, 128), T.float32), B: T.Tensor((4, 128), T.float32)):
+        with T.Kernel(1, threads=32):
+            S = T.alloc_shared((128,), T.float32)
+            F = T.alloc_fragment((128,), T.float32)
+            for k in T.Pipelined(4):
+                T.copy(A[k, 0], S)
+                T.copy(S, F)
+                for i in T.Parallel(128):
+                    F[i] += 1
+                T.copy(F, B[k, 0])
+
+    func = kernel.with_attr("global_symbol", f"schedule_defaults_{uuid.uuid4().hex[:8]}")
+
+    def compile_kernel():
+        return tilelang.compile(
+            func,
+            out_idx=[1],
+            target="cuda",
+            execution_backend=backend,
+            pass_configs={"tl.disable_warp_specialized": True},
+        )
+
+    monkeypatch.setitem(SCHEDULE_VALUES, "num_stages", 2)
+    first = compile_kernel()
+    assert counter.count == 1
+    monkeypatch.setitem(SCHEDULE_VALUES, "num_stages", 3)
+    second = compile_kernel()
+    assert counter.count == 2
+    assert first._tilelang_cache_key != second._tilelang_cache_key
+    assert ("cp_async_gs" in first.get_kernel_source()) == (instruction == "cp_async")
+
+    # Restoring the original defaults must find their existing disk artifact.
+    _dispatch_map[backend]._memory_cache.clear()
+    monkeypatch.setitem(SCHEDULE_VALUES, "num_stages", 2)
+    restored = compile_kernel()
+    assert counter.count == 2
+    assert restored._tilelang_cache_key == first._tilelang_cache_key
+    assert restored.artifact is None
+
+    a = torch.randn(4, 128, device="cuda")
+    for compiled in (first, second, restored):
+        torch.testing.assert_close(compiled(a), a + 1)
+
+
+@tilelang.testing.requires_cuda
 @pytest.mark.parametrize(
     ("backend", "compiler", "pass_configs"),
     [

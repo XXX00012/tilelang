@@ -64,7 +64,6 @@ static constexpr const char *kPtxasDontMergeBasicBlocks =
     "tl.ptxas_dont_merge_basicblocks";
 static constexpr const char *kPtxasReturnAtEnd = "tl.ptxas_return_at_end";
 static constexpr const char *kPtxasFastCompile = "tl.ptxas_fast_compile";
-static constexpr const char *kPtxasSplitCompile = "tl.ptxas_split_compile";
 static constexpr const char *kDisableVectorize256 = "tl.disable_vectorize_256";
 static constexpr const char *kEnableFP32x2Reduction =
     "tl.enable_fp32x2_reduction";
@@ -73,6 +72,23 @@ static constexpr const char *kDisableShuffleElect = "tl.disable_shuffle_elect";
 static constexpr const char *kEnableLowerLDGSTG = "tl.enable_lower_ldgstg";
 static constexpr const char *kEnableLowerLDGSTGPredicated =
     "tl.enable_lower_ldgstg_predicated";
+
+// CUDA scheduling options in tilelang.cuda.compile_options.schedule.
+static constexpr const char *kScheduleNumStages = "tl.num_stages";
+static constexpr const char *kScheduleCoalescedWidth = "tl.coalesced_width";
+static constexpr const char *kSchedulePreferInstruction =
+    "tl.prefer_instruction";
+static constexpr const char *kScheduleDisableTMA = "tl.disable_tma";
+static constexpr const char *kScheduleEvictionPolicy = "tl.eviction_policy";
+static constexpr const char *kScheduleGemmWarpPolicy = "tl.gemm_warp_policy";
+static constexpr const char *kDisableWarpGroupRegAlloc =
+    "tl.disable_warp_group_reg_alloc";
+static constexpr const char *kAutoWSMaxBlocksPerSM =
+    "tl.auto_ws_max_blocks_per_sm";
+static constexpr const char *kAutoWSAuxiliaryRegisters =
+    "tl.auto_ws_auxiliary_registers";
+static constexpr const char *kAutoWSCpAsyncLoadRegisters =
+    "tl.auto_ws_cp_async_load_registers";
 
 // fast math related op
 // __exp(x) - fast exponential

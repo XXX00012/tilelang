@@ -29,8 +29,6 @@ PTXAS_VALUES: dict[str, int | bool | str | None] = {
     # Levels are "0", "min", "mid", and "max", depending on CUDA version.
     # Leave opt-level unspecified when enabling fast compilation.
     "Ofast-compile": "mid",
-    # Worker threads. 0 uses all available CPUs, 1 disables parallel compilation.
-    "split-compile": 4,
 }
 
 # PassConfigKey is a StrEnum. Its string values also work with the normalized
@@ -52,7 +50,6 @@ PTXAS_OPTIONS = {
     "tl.ptxas_dont_merge_basicblocks": "dont-merge-basicblocks",
     "tl.ptxas_return_at_end": "return-at-end",
     "tl.ptxas_fast_compile": "Ofast-compile",
-    "tl.ptxas_split_compile": "split-compile",
 }
 
 _FLAG_OPTIONS = {

@@ -64,6 +64,13 @@ hiprtcResult hiprtcGetProgramLog(hiprtcProgram prog, char *log);
 
 namespace {
 
+// HIPRTC uses const char ** in older headers and const char *const * in
+// newer ones for the string arrays passed to both create and compile.
+template <typename T>
+T HiprtcStringArrayType(hiprtcResult (*)(hiprtcProgram, int, T));
+using HiprtcStringArray =
+    decltype(HiprtcStringArrayType(&::hiprtcCompileProgram));
+
 constexpr const char *kLibHiprtcPaths[] = {
     "libhiprtc.so",
     "libhiprtc.so.7",
@@ -205,7 +212,7 @@ TILELANG_HIPRTC_STUB_API hiprtcResult hiprtcVersion(int *major, int *minor) {
 
 TILELANG_HIPRTC_STUB_API hiprtcResult hiprtcCreateProgram(
     hiprtcProgram *prog, const char *src, const char *name, int numHeaders,
-    const char *const *headers, const char *const *includeNames) {
+    HiprtcStringArray headers, HiprtcStringArray includeNames) {
   auto *api = GetHIPRTCAPI();
   if (api->hiprtcCreateProgram_ == nullptr) {
     return MissingLibraryError();
@@ -224,7 +231,7 @@ hiprtcDestroyProgram(hiprtcProgram *prog) {
 }
 
 TILELANG_HIPRTC_STUB_API hiprtcResult hiprtcCompileProgram(
-    hiprtcProgram prog, int numOptions, const char *const *options) {
+    hiprtcProgram prog, int numOptions, HiprtcStringArray options) {
   auto *api = GetHIPRTCAPI();
   if (api->hiprtcCompileProgram_ == nullptr) {
     return MissingLibraryError();

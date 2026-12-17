@@ -140,6 +140,8 @@ ForFrame PipelinedFor(PrimExpr start, const PrimExpr &stop, int num_stages,
     Map<String, Any> anno = annotations;
     if (num_stages > 0)
       anno.Set("num_stages", PrimExpr(num_stages));
+    else if (order.empty() && stages.empty())
+      anno.Set(attr::kPipelined, Bool(true));
     if (!order.empty())
       anno.Set("tl_pipeline_order", order);
     if (!stages.empty())

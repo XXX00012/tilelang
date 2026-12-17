@@ -24,6 +24,7 @@
 #include "../op/parallel.h"
 #include "../op/utils.h"
 #include "backend/common/target_utils.h"
+#include "common/attr.h"
 #include "common/bind_utils.h"
 #include "common/pipeline_utils.h"
 #include "tvm/ir/expr.h"
@@ -42,6 +43,7 @@ public:
   Array<BufferRegion> GetWrites() const;
   bool GetGlobalCopyPattern() const;
   bool GetTmaCopyPattern() const;
+  bool HasNonCPAsyncCopy() const;
   bool HasNonCopyTileOp() const;
 
 private:
@@ -60,6 +62,7 @@ private:
   bool is_global_read_ = false;
   bool is_global_copy_pattern_ = false;
   bool is_tma_copy_ = false;
+  bool has_non_cp_async_copy_ = false;
   bool has_non_copy_tile_op_ = false;
   bool within_condition_expr_ = false;
 };
@@ -77,6 +80,10 @@ bool BufferRegionCollector::GetGlobalCopyPattern() const {
 }
 
 bool BufferRegionCollector::GetTmaCopyPattern() const { return is_tma_copy_; }
+
+bool BufferRegionCollector::HasNonCPAsyncCopy() const {
+  return has_non_cp_async_copy_;
+}
 
 bool BufferRegionCollector::HasNonCopyTileOp() const {
   return has_non_copy_tile_op_;
@@ -97,6 +104,8 @@ void BufferRegionCollector::HandleTileOp(const TileOperator &tile_op) {
     is_global_copy_pattern_ =
         is_global_copy_pattern_ || nested.GetGlobalCopyPattern();
     is_tma_copy_ = is_tma_copy_ || nested.GetTmaCopyPattern();
+    has_non_cp_async_copy_ =
+        has_non_cp_async_copy_ || nested.HasNonCPAsyncCopy();
     has_non_copy_tile_op_ = has_non_copy_tile_op_ || nested.HasNonCopyTileOp();
     return;
   }
@@ -104,6 +113,12 @@ void BufferRegionCollector::HandleTileOp(const TileOperator &tile_op) {
   reads_.insert(reads_.end(), access.reads.begin(), access.reads.end());
   writes_.insert(writes_.end(), access.writes.begin(), access.writes.end());
   if (const auto *copy = tile_op.as<CopyNode>()) {
+    if (auto preference = copy->annotations.Get("prefer_instruction")) {
+      if (const auto *name = preference->as<StringImmNode>()) {
+        has_non_cp_async_copy_ = has_non_cp_async_copy_ ||
+                                 name->value == "sync" || name->value == "tma";
+      }
+    }
     if (IsGlobalLikeBuffer(copy->src) && IsSharedBuffer(copy->dst)) {
       is_global_copy_pattern_ = true;
     }
@@ -426,6 +441,7 @@ struct PipelineStageInfo {
   int order = -1, stage = -1;
   bool copy_stage = false;
   bool tma_copy = false; // true if this copy stage uses TMA (not cp.async)
+  bool has_non_cp_async_copy = false;
   bool conditional_execution = false;
   bool producer_for_copy = false;
   int last_use_stmt_index =
@@ -492,7 +508,7 @@ public:
   }
 
   bool IsAsyncProducerCandidate(const PipelineStageInfo &pinfo) const {
-    if (pinfo.conditional_execution) {
+    if (pinfo.conditional_execution || pinfo.has_non_cp_async_copy) {
       return false;
     }
     if (pinfo.IsTmaCopy()) {
@@ -987,6 +1003,7 @@ public:
     pinfo.copy_stage = pure_copy_stage;
     pinfo.tma_copy = pure_copy_stage && !pinfo.conditional_execution &&
                      collector.GetTmaCopyPattern();
+    pinfo.has_non_cp_async_copy = collector.HasNonCPAsyncCopy();
     ClassifyCopyLikeStage(block->body, &pinfo);
     return pinfo;
   }
@@ -1076,6 +1093,13 @@ private:
   }
 
   Stmt VisitStmt_(const ForNode *loop) final {
+    // The frontend marker only distinguishes an unspecified T.Pipelined
+    // depth from a serial loop until scheduling defaults have been applied.
+    if (loop->annotations.count(attr::kPipelined)) {
+      For cleaned_loop = GetRef<For>(loop);
+      cleaned_loop.CopyOnWrite()->annotations.erase(attr::kPipelined);
+      return VisitStmt(cleaned_loop);
+    }
     auto order_anno = loop->annotations.Get("tl_pipeline_order");
     auto stage_anno = loop->annotations.Get("tl_pipeline_stage");
     auto num_stages_anno = loop->annotations.Get("num_stages");

@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-17",
+  "command": "python examples/gemm/example_gemm.py",
+  "gpu": "3, NVIDIA GeForce RTX 4090, GPU-4798e442-92f7-27cc-0c68-25910a5a4327, 580.95.05",
+  "baseline_ms": 0.029748681506848788,
+  "best_ms": 0.02979472401433651,
+  "baseline_us": 29.748681506848786,
+  "best_us": 29.79472401433651,
+  "latency_reduction_percent": -0.15477159038836952,
+  "speedup": 0.998454675818928,
+  "statistic": "median of 9 independent original-command runs per configuration, interleaved in reproducible randomized order",
+  "baseline_runs_ms": [
+    0.029791536332179732,
+    0.03143377659574457,
+    0.029748681506848788,
+    0.029736137931034367,
+    0.02974843859649105,
+    0.029746376306620435,
+    0.031278932862191,
+    0.03127634256055368,
+    0.029746529616724537
+  ],
+  "best_runs_ms": [
+    0.02979472401433651,
+    0.03140788275862046,
+    0.031283976027397666,
+    0.03125554166666684,
+    0.029731936619718142,
+    0.029728866438356406,
+    0.03128795454545448,
+    0.02973569580419565,
+    0.029704462068965348
+  ],
+  "baseline_config": {
+    "disable_warp_specialized": null,
+    "enable_auto_warp_specialization": null,
+    "use_async_copy": null,
+    "layout_cost_model": null,
+    "enable_async_copy": null,
+    "disable_wgmma": null,
+    "disable_vectorize": null,
+    "disable_vectorize_256": null,
+    "enable_lower_ldgstg": null,
+    "enable_lower_ldgstg_predicated": null,
+    "enable_fp32x2_reduction": null,
+    "reducer_force_baseline": null,
+    "enable_aggressive_shared_memory_merge": null,
+    "disable_shared_memory_reuse": null,
+    "merge_static_smem": null,
+    "storage_rewrite_detect_inplace": null,
+    "disable_loop_unswitching": null,
+    "loop_unswitching_allow_non_trivial_else": null,
+    "config_index_bitwidth": null,
+    "disable_shuffle_elect": null,
+    "disable_thread_storage_sync": null,
+    "disable_safe_memory_legalize": null
+  },
+  "best_config": {
+    "disable_warp_specialized": false,
+    "enable_auto_warp_specialization": null,
+    "use_async_copy": true,
+    "layout_cost_model": null,
+    "enable_async_copy": true,
+    "disable_wgmma": false,
+    "disable_vectorize": false,
+    "disable_vectorize_256": false,
+    "enable_lower_ldgstg": true,
+    "enable_lower_ldgstg_predicated": false,
+    "enable_fp32x2_reduction": true,
+    "reducer_force_baseline": false,
+    "enable_aggressive_shared_memory_merge": false,
+    "disable_shared_memory_reuse": false,
+    "merge_static_smem": null,
+    "storage_rewrite_detect_inplace": false,
+    "disable_loop_unswitching": false,
+    "loop_unswitching_allow_non_trivial_else": false,
+    "config_index_bitwidth": 32,
+    "disable_shuffle_elect": false,
+    "disable_thread_storage_sync": false,
+    "disable_safe_memory_legalize": false
+  },
+  "previous_round_baseline_ms": 0.029694486013985784,
+  "previous_round_best_ms": 0.029657112627986794,
+  "previous_config_retained": true,
+  "search": {
+    "previous_unique_configurations": 137,
+    "added_unique_configurations": 2048,
+    "total_unique_configurations": 2185,
+    "added_bayesian_configurations": 2048,
+    "valid_configurations": 1804,
+    "compile_failures": 162,
+    "output_mismatches": 219,
+    "valid_cuda_source_variants": 17,
+    "valid_instruction_variants": 10,
+    "all_cuda_source_variants": 30,
+    "algorithm": "categorical Gaussian process Bayesian optimization, expected improvement and GP-UCB with rotating copy/vectorization/synchronization strata",
+    "scheduler": "asynchronous CPU precompilation with serialized GPU validation and CUPTI timing",
+    "parameter_coverage": {
+      "disable_warp_specialized": {
+        "false": 811,
+        "true": 1373,
+        "null": 1
+      },
+      "enable_auto_warp_specialization": {
+        "null": 1052,
+        "\"role_based\"": 1133
+      },
+      "use_async_copy": {
+        "true": 1852,
+        "false": 332,
+        "null": 1
+      },
+      "layout_cost_model": {
+        "null": 528,
+        "\"io-aware\"": 861,
+        "\"register-count\"": 796
+      },
+      "enable_async_copy": {
+        "true": 1293,
+        "false": 891,
+        "null": 1
+      },
+      "disable_wgmma": {
+        "false": 1265,
+        "true": 919,
+        "null": 1
+      },
+      "disable_vectorize": {
+        "false": 1861,
+        "true": 323,
+        "null": 1
+      },
+      "disable_vectorize_256": {
+        "false": 904,
+        "true": 1280,
+        "null": 1
+      },
+      "enable_lower_ldgstg": {
+        "true": 452,
+        "false": 1732,
+        "null": 1
+      },
+      "enable_lower_ldgstg_predicated": {
+        "false": 1673,
+        "true": 511,
+        "null": 1
+      },
+      "enable_fp32x2_reduction": {
+        "true": 1308,
+        "false": 876,
+        "null": 1
+      },
+      "reducer_force_baseline": {
+        "false": 1393,
+        "true": 791,
+        "null": 1
+      },
+      "enable_aggressive_shared_memory_merge": {
+        "false": 1233,
+        "true": 951,
+        "null": 1
+      },
+      "disable_shared_memory_reuse": {
+        "false": 936,
+        "true": 1248,
+        "null": 1
+      },
+      "merge_static_smem": {
+        "null": 889,
+        "true": 596,
+        "false": 700
+      },
+      "storage_rewrite_detect_inplace": {
+        "false": 1159,
+        "true": 1025,
+        "null": 1
+      },
+      "disable_loop_unswitching": {
+        "false": 823,
+        "true": 1361,
+        "null": 1
+      },
+      "loop_unswitching_allow_non_trivial_else": {
+        "false": 638,
+        "true": 1546,
+        "null": 1
+      },
+      "config_index_bitwidth": {
+        "32": 774,
+        "64": 798,
+        "null": 613
+      },
+      "disable_shuffle_elect": {
+        "false": 1113,
+        "true": 1071,
+        "null": 1
+      },
+      "disable_thread_storage_sync": {
+        "false": 1862,
+        "true": 322,
+        "null": 1
+      },
+      "disable_safe_memory_legalize": {
+        "false": 1373,
+        "true": 811,
+        "null": 1
+      }
+    },
+    "stratum_coverage": {
+      "0": 935,
+      "1": 40,
+      "2": 553,
+      "3": 40,
+      "4": 40,
+      "5": 40,
+      "6": 40,
+      "7": 40,
+      "8": 40,
+      "9": 40,
+      "10": 40,
+      "11": 40,
+      "12": 40,
+      "13": 40,
+      "14": 40,
+      "15": 40
+    }
+  },
+  "selection": {
+    "selected": "previous_best",
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": true,
+      "layout_cost_model": null,
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": false,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": null,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": false,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": 32,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    },
+    "lowest_confirmation_median_name": "expanded_candidate",
+    "selection_policy": "Retain the previous configuration when the faster observed candidate shares identical instructions and launch resources. Select a different instruction group when its nine-run confirmation median improves on the previous configuration. Finite-run medians are subject to timing noise."
+  },
+  "limitations": [
+    "有限搜索无法保证全局最优。",
+    "小幅计时差异可能来自运行波动。",
+    "仅搜索 KERNEL_VALUES 的 22 项，保留原有 GEMM、PTXAS_VALUES 和 TIR_VALUES。",
+    "候选对固定随机 FP16 输入进行输出比对，该筛选不证明所有输入正确。"
+  ],
+  "finished": "2026-12-17 18:48:31 +0800"
+}

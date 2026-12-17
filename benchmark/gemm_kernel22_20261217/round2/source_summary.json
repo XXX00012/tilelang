@@ -1,0 +1,1515 @@
+[
+  {
+    "source": "04f4621fe391b4be",
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/6ecaa455165df699305b9ffef8f4bc93ab8cb005d3a52a1bdb329f13b2f4c3e1/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 923,
+    "median_ms": 0.029799895622895048,
+    "minimum_ms": 0.02968019127516759,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": true,
+      "layout_cost_model": "register-count",
+      "enable_async_copy": false,
+      "disable_wgmma": true,
+      "disable_vectorize": false,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": true,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": true,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": true
+    }
+  },
+  {
+    "source": "c05b6adbc173d767",
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/860c3887a8743a9911929a117ebf6e90ce76e97e6f0ff09f7749d49f6a5e8a7f/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 159,
+    "median_ms": 0.029800522875816395,
+    "minimum_ms": 0.029703366883116512,
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": true,
+      "layout_cost_model": null,
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": false,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": null,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": false,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "5b9afbd631518683",
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/2a1a6e087e15635e364623a5de1ee5d5b60f5760c9a5cccf84d9b7e6e50630fd/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 120,
+    "median_ms": 0.029800691558441433,
+    "minimum_ms": 0.029678666666666662,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": true,
+      "layout_cost_model": "io-aware",
+      "enable_async_copy": false,
+      "disable_wgmma": false,
+      "disable_vectorize": false,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": true,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": 32,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "6447ab0efef0ebbc",
+    "instructions_sha256_prefix": "eceec7ae0d781d1e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/9dbf906f2b400cf620c8e839afca4ab94690afc7276e1956ed50b98c1d0224f1/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:188 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 33,
+    "median_ms": 0.029800811881188192,
+    "minimum_ms": 0.029694703583061952,
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": true,
+      "layout_cost_model": null,
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": false,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": null,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": false,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "ccb1546db5f776e6",
+    "instructions_sha256_prefix": "79ba220fd930903e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/378c69208a5e3ad358a4e50266c1f34ed89be6db91ad857fb1145174225a4ca3/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:186 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 327,
+    "median_ms": 0.02982761639344151,
+    "minimum_ms": 0.029709885993484956,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": true,
+      "layout_cost_model": null,
+      "enable_async_copy": true,
+      "disable_wgmma": true,
+      "disable_vectorize": false,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": false,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": null,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": false,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": null,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "2a4d9ead46fc5c1e",
+    "instructions_sha256_prefix": "79ba220fd930903e",
+    "instruction_bytes": 57216,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/db87beab0db04f8d43a1458f78a2b6b802dfa4811a92814d4b8553ece092604e/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:186 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 47,
+    "median_ms": 0.029846822006471943,
+    "minimum_ms": 0.029714366883117575,
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": true,
+      "layout_cost_model": null,
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": false,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": null,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": false,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": null,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "e6e86b54dc208085",
+    "instructions_sha256_prefix": "a5a577fd1310fb2f",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/486ecd3d2622347739b338cf19899e70b007703893d7c6bc0ceeab6f7c31fe03/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 31,
+    "median_ms": 0.03876781395348951,
+    "minimum_ms": 0.03865199667774073,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": false,
+      "layout_cost_model": "register-count",
+      "enable_async_copy": true,
+      "disable_wgmma": true,
+      "disable_vectorize": false,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": false,
+      "reducer_force_baseline": true,
+      "enable_aggressive_shared_memory_merge": true,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": true,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": null,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": true
+    }
+  },
+  {
+    "source": "4005d0460bdf5180",
+    "instructions_sha256_prefix": "3545c2c2909f6f4c",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/2e8fb3b691d33869da11346eca2d1f7d1d5cdebf50dd87fc6c014f18c62d9092/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 9,
+    "median_ms": 0.041659154362416254,
+    "minimum_ms": 0.041540922818790994,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": false,
+      "layout_cost_model": "register-count",
+      "enable_async_copy": true,
+      "disable_wgmma": true,
+      "disable_vectorize": false,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": true,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": true,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "73d0ad4ce43a1aa4",
+    "instructions_sha256_prefix": "3545c2c2909f6f4c",
+    "instruction_bytes": 55296,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/be7ca83b02098506f9c66b01ad5f0aa833bd65103431e5ce4f5d80efa613dcde/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:202 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 38,
+    "median_ms": 0.041660046437529644,
+    "minimum_ms": 0.04156577210884373,
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": false,
+      "layout_cost_model": null,
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": false,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": true,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": null,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "33c36aa6544ee406",
+    "instructions_sha256_prefix": "91579eacc9f23787",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/b4396cf06adb1c4cdcac01598c6a789a5accdd95ba1a7ffc69668acf7e7630cd/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 5,
+    "median_ms": 0.0642247392857136,
+    "minimum_ms": 0.06409331785714396,
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": false,
+      "layout_cost_model": "register-count",
+      "enable_async_copy": false,
+      "disable_wgmma": true,
+      "disable_vectorize": false,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": true,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": null,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": 32,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": true
+    }
+  },
+  {
+    "source": "618e0526087bcf6f",
+    "instructions_sha256_prefix": "91579eacc9f23787",
+    "instruction_bytes": 55424,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/47ec9c9c12472ff86b5f6a6d8111a6808302d65713e19e0bae001bde0df48636/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 3,
+    "median_ms": 0.06422700000000005,
+    "minimum_ms": 0.06403950000000015,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": false,
+      "layout_cost_model": "io-aware",
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": false,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": true,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": true,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "9facdacc5ec84207",
+    "instructions_sha256_prefix": "68645ea5e13ed544",
+    "instruction_bytes": 56576,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/9df052864df0e0ca79d643b9a8d2a9e40ecc9e9cd2e29b22117609815b734bf0/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:205 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 5,
+    "median_ms": 0.06573075095785433,
+    "minimum_ms": 0.06557249635036613,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": false,
+      "layout_cost_model": "io-aware",
+      "enable_async_copy": true,
+      "disable_wgmma": true,
+      "disable_vectorize": false,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": true,
+      "enable_fp32x2_reduction": false,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": true,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": null,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "a4f41a219f12db87",
+    "instructions_sha256_prefix": "de00d396e9236029",
+    "instruction_bytes": 104064,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/46bb0fb56dacf3a932dcf041231bd97a1ceb5fdf80f0b3640238a61e34c89acd/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 1,
+    "median_ms": 0.0826392380952372,
+    "minimum_ms": 0.0826392380952372,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": false,
+      "layout_cost_model": "register-count",
+      "enable_async_copy": false,
+      "disable_wgmma": false,
+      "disable_vectorize": true,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": true,
+      "enable_fp32x2_reduction": false,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": true,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": false,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": true,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "a34816b5ed6f343b",
+    "instructions_sha256_prefix": "3a8ebd4896a5af92",
+    "instruction_bytes": 106496,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/f0323d6779e9ec38c73dec79cd3dd9dd4ead07ad30aad2620e7e3e2d5b86eb29/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "35f48158d28a9340",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 29,
+    "median_ms": 0.08635056201550374,
+    "minimum_ms": 0.08608572093023271,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": false,
+      "layout_cost_model": null,
+      "enable_async_copy": false,
+      "disable_wgmma": false,
+      "disable_vectorize": true,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": true,
+      "reducer_force_baseline": true,
+      "enable_aggressive_shared_memory_merge": false,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": true,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": true
+    }
+  },
+  {
+    "source": "5314c514bae2e73e",
+    "instructions_sha256_prefix": "3a8ebd4896a5af92",
+    "instruction_bytes": 106496,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/a633e675574f0ae39601e110b8d742353675eb349e74eb86c7e0c679db340746/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "f28025c0377aaf13",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 11,
+    "median_ms": 0.08643347307692328,
+    "minimum_ms": 0.08629253906250074,
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": false,
+      "layout_cost_model": "io-aware",
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": true,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": false,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": true,
+      "disable_shared_memory_reuse": false,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": true,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": 64,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": true
+    }
+  },
+  {
+    "source": "1db7500c32a26423",
+    "instructions_sha256_prefix": "6fe56b6114bef8a4",
+    "instruction_bytes": 104064,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/1e53c90213f78fad3aaab475712cdaab76fc8f98cebb12a93f9e658105a6c24f/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:180 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 22,
+    "median_ms": 0.08677143594172565,
+    "minimum_ms": 0.08658721235521281,
+    "config": {
+      "disable_warp_specialized": true,
+      "enable_auto_warp_specialization": "role_based",
+      "use_async_copy": false,
+      "layout_cost_model": "io-aware",
+      "enable_async_copy": true,
+      "disable_wgmma": false,
+      "disable_vectorize": true,
+      "disable_vectorize_256": false,
+      "enable_lower_ldgstg": true,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": false,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": true,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": false,
+      "config_index_bitwidth": null,
+      "disable_shuffle_elect": false,
+      "disable_thread_storage_sync": true,
+      "disable_safe_memory_legalize": false
+    }
+  },
+  {
+    "source": "3d885582b7673743",
+    "instructions_sha256_prefix": "43bb453832d13835",
+    "instruction_bytes": 106496,
+    "cubin_path": "/tmp/gemm22.m8jIGCXh/cache/0.1.16_git1bd24b40/cuda-binaries/06943d734c8438812213e402dcbc3956105ca235e46c1c05295c0916b4824635/kernel.cubin",
+    "resources": "Resource usage: Common: GLOBAL:9 Function matmul_kernel: REG:184 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "host_source": "361c1aca02f0751e",
+    "launch_constant_ints": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        128
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        49152
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measurements": 41,
+    "median_ms": 0.08824482061068722,
+    "minimum_ms": 0.08809363218390902,
+    "config": {
+      "disable_warp_specialized": false,
+      "enable_auto_warp_specialization": null,
+      "use_async_copy": false,
+      "layout_cost_model": "io-aware",
+      "enable_async_copy": false,
+      "disable_wgmma": false,
+      "disable_vectorize": true,
+      "disable_vectorize_256": true,
+      "enable_lower_ldgstg": false,
+      "enable_lower_ldgstg_predicated": false,
+      "enable_fp32x2_reduction": false,
+      "reducer_force_baseline": false,
+      "enable_aggressive_shared_memory_merge": true,
+      "disable_shared_memory_reuse": true,
+      "merge_static_smem": true,
+      "storage_rewrite_detect_inplace": false,
+      "disable_loop_unswitching": true,
+      "loop_unswitching_allow_non_trivial_else": true,
+      "config_index_bitwidth": null,
+      "disable_shuffle_elect": true,
+      "disable_thread_storage_sync": false,
+      "disable_safe_memory_legalize": true
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "phase": "bo",
+  "config": {
+    "disable_warp_specialized": true,
+    "enable_auto_warp_specialization": "role_based",
+    "use_async_copy": true,
+    "layout_cost_model": "register-count",
+    "enable_async_copy": true,
+    "disable_wgmma": true,
+    "disable_vectorize": false,
+    "disable_vectorize_256": true,
+    "enable_lower_ldgstg": false,
+    "enable_lower_ldgstg_predicated": true,
+    "enable_fp32x2_reduction": true,
+    "reducer_force_baseline": true,
+    "enable_aggressive_shared_memory_merge": true,
+    "disable_shared_memory_reuse": true,
+    "merge_static_smem": false,
+    "storage_rewrite_detect_inplace": false,
+    "disable_loop_unswitching": false,
+    "loop_unswitching_allow_non_trivial_else": false,
+    "config_index_bitwidth": 64,
+    "disable_shuffle_elect": true,
+    "disable_thread_storage_sync": false,
+    "disable_safe_memory_legalize": true
+  },
+  "ms": 0.02978288410596117,
+  "source": "04f4621fe391b4be",
+  "elapsed": 0.324
+}

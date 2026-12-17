@@ -122,6 +122,15 @@ bool CheckPipelineManagedCPAsyncCopy(const CopyNode &op,
       !CheckTargetIndependentAsyncCopyPreconditions(op)) {
     return false;
   }
+  // Pipeline-managed commit/wait implies cp.async during copy lowering.
+  // Preserve an ordinary copy's explicit instruction preference.
+  if (auto preference = op.annotations.Get("prefer_instruction")) {
+    if (const auto *name = preference->as<StringImmNode>()) {
+      if (name->value == "sync" || name->value == "tma") {
+        return false;
+      }
+    }
+  }
   return !target.defined() || TargetHasAsyncCopy(target.value());
 }
 

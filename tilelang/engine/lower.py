@@ -238,13 +238,29 @@ def lower(
 
     has_session = current_compile_pass_instrumentation() is not None
     with compile_pass_instrumentation(name="lower"):
-        attach_instruments = nullcontext() if has_session else instrument_current_pass_context()
-        with attach_instruments:
-            context = create_backend_context(target, target_host, "auto")
-            return lower_with_context(
-                func_or_mod,
-                context,
-                runtime_only=runtime_only,
-                enable_host_codegen=enable_host_codegen,
-                enable_device_compile=enable_device_compile,
-            )
+        # JIT and cache compilation normalize these settings before they
+        # create a PassContext. ``tilelang.lower`` is also a public
+        # compilation entry point, so apply the same managed defaults
+        # while retaining the caller's active PassContext configuration.
+        from tilelang.transform.pass_config import normalize_pass_configs
+
+        active_pass_context = tvm.transform.PassContext.current()
+        active_config = active_pass_context.config
+        pass_configs = normalize_pass_configs(dict(active_config) if active_config else None)
+        with tvm.transform.PassContext(
+            opt_level=active_pass_context.opt_level,
+            required_pass=list(active_pass_context.required_pass or ()),
+            disabled_pass=list(active_pass_context.disabled_pass or ()),
+            instruments=list(active_pass_context.instruments or ()),
+            config=pass_configs,
+        ):
+            attach_instruments = nullcontext() if has_session else instrument_current_pass_context()
+            with attach_instruments:
+                context = create_backend_context(target, target_host, "auto")
+                return lower_with_context(
+                    func_or_mod,
+                    context,
+                    runtime_only=runtime_only,
+                    enable_host_codegen=enable_host_codegen,
+                    enable_device_compile=enable_device_compile,
+                )

@@ -3,6 +3,11 @@
 from .. import _ffi_api
 
 
+def ApplyScheduleConfig():
+    """Apply CUDA PassContext scheduling overrides before scheduling and layout inference."""
+    return _ffi_api.ApplyScheduleConfig()  # type: ignore
+
+
 def AutoWarpSpecialization():
     """Derive a warp-specialization schedule with the scheduler named by
     the ``tl.enable_auto_warp_specialization`` pass config (currently
@@ -177,6 +182,7 @@ def PersistThreadblock():
 
 
 __all__ = [
+    "ApplyScheduleConfig",
     "AnnotateDeviceBoundTmaCopies",
     "AutoWarpSpecialization",
     "AnnotateWarpGroupRegAlloc",

@@ -39,13 +39,23 @@ TVM_REGISTER_PASS_CONFIG_OPTION(kPtxasOptimizeFloatAtomics, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kPtxasDontMergeBasicBlocks, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kPtxasReturnAtEnd, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kPtxasFastCompile, ffi::String);
-TVM_REGISTER_PASS_CONFIG_OPTION(kPtxasSplitCompile, Integer);
 TVM_REGISTER_PASS_CONFIG_OPTION(kDisableVectorize256, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kEnableFP32x2Reduction, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kDisableWGMMA, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kDisableShuffleElect, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kEnableLowerLDGSTG, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kEnableLowerLDGSTGPredicated, Bool);
+
+TVM_REGISTER_PASS_CONFIG_OPTION(kScheduleNumStages, Integer);
+TVM_REGISTER_PASS_CONFIG_OPTION(kScheduleCoalescedWidth, Integer);
+TVM_REGISTER_PASS_CONFIG_OPTION(kSchedulePreferInstruction, ffi::String);
+TVM_REGISTER_PASS_CONFIG_OPTION(kScheduleDisableTMA, Bool);
+TVM_REGISTER_PASS_CONFIG_OPTION(kScheduleEvictionPolicy, ffi::String);
+TVM_REGISTER_PASS_CONFIG_OPTION(kScheduleGemmWarpPolicy, Integer);
+TVM_REGISTER_PASS_CONFIG_OPTION(kDisableWarpGroupRegAlloc, Bool);
+TVM_REGISTER_PASS_CONFIG_OPTION(kAutoWSMaxBlocksPerSM, Integer);
+TVM_REGISTER_PASS_CONFIG_OPTION(kAutoWSAuxiliaryRegisters, Integer);
+TVM_REGISTER_PASS_CONFIG_OPTION(kAutoWSCpAsyncLoadRegisters, Integer);
 
 DataType CuTensorMapType() { return DataType::UInt(8, 128); }
 
