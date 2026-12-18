@@ -557,6 +557,7 @@ class JITImpl(Generic[_P, _KP, _T, _Ret]):
         self._kernel_cache: dict[tuple, Kernel] = {}
         self._call_form_cache: _CallFormCache = _CallFormCache()
         self._tuner_cache: dict[tuple, Kernel] = {}
+        self._layout_cache_token: str | None = None
 
     def _get_frontend_target_context(self):
         if self.target is None:
@@ -748,10 +749,18 @@ class JITImpl(Generic[_P, _KP, _T, _Ret]):
             self.mode = self._infer_jit_mode(*args, **kwargs)
             self.func.set_mode(self.mode)
 
+        from tilelang.cuda.compile_options.layout import get_layout_options, layout_cache_token
+
+        layout_options = get_layout_options(self.pass_configs)
+        layout_token = layout_cache_token(self.pass_configs)
+        if layout_token != self._layout_cache_token:
+            self._call_form_cache.clear()
+            self._layout_cache_token = layout_token
+        export_layouts = bool(layout_options.get("tl.layout_dump_dir"))
         call_form_key = None
-        if self.is_lazy_mode() and self._can_use_call_form_cache(has_tune_params):
+        if not export_layouts and self.is_lazy_mode() and self._can_use_call_form_cache(has_tune_params):
             kernel, call_form_key = self._call_form_cache.lookup(args, kwargs)
-            if kernel is not _CALL_FORM_CACHE_MISS:
+            if kernel is not _CALL_FORM_CACHE_MISS and not getattr(kernel, "pass_configs", {}).get("tl.layout_dump_dir"):
                 return kernel
 
         if isinstance(self.func, JITFunc):
@@ -760,12 +769,18 @@ class JITImpl(Generic[_P, _KP, _T, _Ret]):
             key, kernel_args = self.func.parse_args(*args, **kwargs)
             runtime_args = tuple(kernel_args.values())
 
-        kernel = self._kernel_cache.get(key)
+        if layout_options:
+            key = (key, layout_token)
+        kernel = None if export_layouts else self._kernel_cache.get(key)
+        if kernel is not None and getattr(kernel, "pass_configs", {}).get("tl.layout_dump_dir"):
+            kernel = None
         if kernel is None:
             kernel = self.compile(*args, **kwargs)
-            self._kernel_cache[key] = kernel
+            export_layouts |= bool(getattr(kernel, "pass_configs", {}).get("tl.layout_dump_dir"))
+            if not export_layouts:
+                self._kernel_cache[key] = kernel
 
-        if call_form_key is not None and self.is_lazy_mode() and not runtime_args:
+        if not export_layouts and call_form_key is not None and self.is_lazy_mode() and not runtime_args:
             self._call_form_cache.store(call_form_key, kernel)
 
         # eager mode: execute kernel immediately and return result

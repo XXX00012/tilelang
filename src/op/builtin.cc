@@ -26,6 +26,13 @@ TVM_REGISTER_PASS_CONFIG_OPTION(kEnableAsyncCopy, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kReducerForceBaseline, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kEnableReducerPlanVerbose, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kLayoutCostModel, ffi::String);
+TVM_REGISTER_PASS_CONFIG_OPTION(kLayoutSelection, ffi::String);
+TVM_REGISTER_PASS_CONFIG_OPTION(kLayoutDefaultCandidate, Integer);
+// PassConfig reflection does not support Map values as option types. The
+// Python pass-config normalizer serializes this map as a JSON String, and the
+// layout inference pass parses it back into a native map.
+TVM_REGISTER_PASS_CONFIG_OPTION(kLayoutChoices, ffi::String);
+TVM_REGISTER_PASS_CONFIG_OPTION(kLayoutDumpDir, ffi::String);
 TVM_REGISTER_PASS_CONFIG_OPTION(kEnableVectorizePlannerVerbose, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kStorageRewriteDetectInplace, Bool);
 TVM_REGISTER_PASS_CONFIG_OPTION(kASTPrintEnable, Bool);

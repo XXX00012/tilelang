@@ -92,6 +92,11 @@ static constexpr const char *kEnableReducerPlanVerbose =
 // coalescing of every fragment<->global copy, weighted by bytes moved —
 // with register count as the tiebreak.
 static constexpr const char *kLayoutCostModel = "tl.layout_cost_model";
+static constexpr const char *kLayoutSelection = "tl.layout_selection";
+static constexpr const char *kLayoutDefaultCandidate =
+    "tl.layout_default_candidate";
+static constexpr const char *kLayoutChoices = "tl.layout_choices";
+static constexpr const char *kLayoutDumpDir = "tl.layout_dump_dir";
 static constexpr const char *kEnableVectorizePlannerVerbose =
     "tl.enable_vectorize_planner_verbose";
 static constexpr const char *kDisableLoopUnswitching =

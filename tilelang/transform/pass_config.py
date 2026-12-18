@@ -238,6 +238,18 @@ class PassConfigKey(StrEnum):
     ``TILELANG_LAYOUT_COST_MODEL`` environment variable supplies the
     default. Default: 'register-count'"""
 
+    TL_LAYOUT_SELECTION = "tl.layout_selection"
+    """Select layouts using 'auto' cost-model ranking or 'manual' candidate IDs."""
+
+    TL_LAYOUT_DEFAULT_CANDIDATE = "tl.layout_default_candidate"
+    """Zero-based candidate ID for components without a manual override."""
+
+    TL_LAYOUT_CHOICES = "tl.layout_choices"
+    """Map component numbers (String keys) to manual candidate IDs."""
+
+    TL_LAYOUT_DUMP_DIR = "tl.layout_dump_dir"
+    """Export every generated layout candidate here and bypass compilation caches."""
+
     TL_REDUCER_FORCE_BASELINE = "tl.reducer_force_baseline"
     """Force the canonical FullParticipant baseline for every reducer epoch,
     disabling narrow physical plans (compact storage / sub-block collectives).
@@ -495,6 +507,7 @@ def normalize_pass_configs(pass_configs: dict[str | PassConfigKey, Any] | None) 
     defaults, and emit compatibility warnings."""
     from tilelang.env import env, parse_int_level
     from tilelang.cuda.compile_options.kernel import get_kernel_options
+    from tilelang.cuda.compile_options.layout import LAYOUT_OPTIONS, get_layout_options
     from tilelang.cuda.compile_options.schedule import SCHEDULE_OPTIONS, get_schedule_options
     from tilelang.cuda.compile_options.tir import get_tir_options
 
@@ -520,6 +533,13 @@ def normalize_pass_configs(pass_configs: dict[str | PassConfigKey, Any] | None) 
     # code. Explicit pass_configs values take precedence, and None-valued
     # defaults leave the existing pass or environment default in effect.
     normalized.update(get_kernel_options(normalized))
+
+    # Layout choices must be resolved before constructing compilation cache
+    # keys. Replace raw mappings with canonical String-keyed choices.
+    layout_options = get_layout_options(normalized)
+    for key in LAYOUT_OPTIONS:
+        normalized.pop(key, None)
+    normalized.update(layout_options)
 
     # Scheduling defaults must participate in cache identity as well as lowering.
     # None-valued entries are unspecified, including during repeated normalization.

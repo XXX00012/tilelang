@@ -8,6 +8,7 @@ from typing import Any
 from tilelang.transform import PassConfigKey
 
 from . import ptxas
+from . import layout as layout
 from . import schedule as schedule
 from . import tir as tir
 

@@ -4,6 +4,7 @@
  */
 
 #include "support/check.h"
+#include <tvm/ffi/function.h>
 #include <tvm/ir/cast.h>
 #include <tvm/ir/repr.h>
 #include <tvm/runtime/logging.h>
@@ -21,6 +22,7 @@
 #include <memory>
 #include <optional>
 #include <queue>
+#include <sstream>
 #include <unordered_set>
 
 #include "../../config.h"
@@ -732,6 +734,17 @@ public:
     ComputeFloatingFragmentBuffers(f->body);
   }
 
+  void WriteTrace(const PrimFunc &func, const std::string &status,
+                  const std::string &failure = "") const {
+    if (tl_config::LayoutSelectionConfig::Current().dump_dir.empty()) {
+      return;
+    }
+    auto writer = Function::GetGlobal("tl.layout_inference.write_trace");
+    ICHECK(writer.has_value())
+        << "Layout export requires the Python tilelang package";
+    (*writer)(func, layout_trace_, String(status), String(failure));
+  }
+
 private:
   Map<Var, Buffer> GetBufferMap() const {
     Map<Var, Buffer> buffer_map;
@@ -1314,6 +1327,8 @@ private:
   std::vector<std::unique_ptr<arith::Analyzer>> analyzer_vec_;
   Target target_;
   LayoutMap annotated_layout_map_;
+  using TraceRecord = Map<String, Any>;
+  Array<TraceRecord> layout_trace_;
 
   std::vector<TileOperator> BackupInferList() {
     std::vector<TileOperator> back_infer_list;
@@ -1331,18 +1346,18 @@ private:
   // reducer-edge wake in RunInferStep re-enqueues it the moment a site nest
   // solves (see ReducerDstSteering::FinalizesAwaitingSite), so every
   // completed attempt carries the verdict layout on its reserved dsts.
-  // Returns the scored snapshot, or nullopt when the attempt dies on a
+  // Returns the solved snapshot, or nullopt when the attempt dies on a
   // layout conflict. infer_list_ is restored to its entry state either way.
   struct AttemptOutcome {
     std::vector<TileOperator> infer_list;
     LayoutMap layout_map;
-    AttemptCost cost;
   };
-  std::optional<AttemptOutcome> RunOneAttempt(
-      int attempt_root, const std::vector<int> &members,
-      const LayoutMap &base_layout_map, const LayoutMap &strict_layout_map,
-      const std::vector<std::pair<Buffer, Fragment>> &seed_layouts,
-      const LayoutCostModel &cost_model, int candidate_vector_size_limit = 0) {
+  std::optional<AttemptOutcome>
+  RunOneAttempt(int attempt_root, const std::vector<int> &members,
+                const LayoutMap &base_layout_map,
+                const LayoutMap &strict_layout_map,
+                const std::vector<std::pair<Buffer, Fragment>> &seed_layouts,
+                std::string *failure, int candidate_vector_size_limit = 0) {
     auto back_infer_list = BackupInferList();
     LayoutMap tmp_layout_map = base_layout_map;
     // A failed attempt can leave pending propagation work. Keep both the
@@ -1355,7 +1370,6 @@ private:
       }
     }
     bool ok = true;
-    std::string failure;
     try {
       // Only the root's first inference receives the candidate cap. Its
       // solved layout is frozen; propagation and later visits use normal args.
@@ -1373,25 +1387,70 @@ private:
       }
     } catch (const LayoutConflictException &e) {
       ok = false;
-      failure = e.what();
+      *failure = e.what();
     } catch (const NormalizeIterException &e) {
       ok = false;
-      failure = e.what();
+      *failure = e.what();
     } catch (const LoopLayoutInjectiveException &e) {
       ok = false;
-      failure = e.what();
+      *failure = e.what();
+    } catch (...) {
+      infer_list_ = std::move(back_infer_list);
+      throw;
     }
     std::optional<AttemptOutcome> outcome;
     if (ok) {
-      AttemptCost cost = cost_model.Score(members, infer_list_, tmp_layout_map);
-      outcome =
-          AttemptOutcome{BackupInferList(), std::move(tmp_layout_map), cost};
+      outcome = AttemptOutcome{BackupInferList(), std::move(tmp_layout_map)};
     } else {
       DLOG(INFO) << "[InferInFreeMode] attempt root " << attempt_root
-                 << " discarded: " << failure;
+                 << " discarded: " << *failure;
     }
     infer_list_ = std::move(back_infer_list);
     return outcome;
+  }
+
+  TraceRecord SnapshotAttempt(int id, int root, const std::string &variant,
+                              const std::vector<int> &members,
+                              const std::optional<AttemptOutcome> &outcome,
+                              const std::string &failure,
+                              const std::optional<AttemptCost> &cost) const {
+    TraceRecord record{{"id", Integer(id)},
+                       {"root", Integer(root)},
+                       {"variant", String(variant)},
+                       {"status", String(outcome ? "success" : "failed")},
+                       {"failure", String(failure)}};
+    if (!outcome) {
+      return record;
+    }
+    record.Set("buffers", outcome->layout_map);
+    Array<TraceRecord> loops;
+    for (int member : members) {
+      const auto &op = outcome->infer_list[member];
+      auto loop = op.as<ParallelOpNode>();
+      if (auto copy = op.as<CopyNode>(); copy && copy->par_op_.defined()) {
+        loop = copy->par_op_.get();
+      }
+      if (!loop) {
+        continue;
+      }
+      TraceRecord state{{"operator", Integer(member)},
+                        {"root", loop->GetRoot()},
+                        {"requires_padding_guard",
+                         Bool(loop->LoopLayoutRequiresPaddingGuard())}};
+      if (loop->GetLoopLayout().defined()) {
+        state.Set("layout", loop->GetLoopLayout());
+      }
+      if (auto predicate = loop->GetPredicate(thread_index_vec_[member])) {
+        state.Set("predicate", predicate.value());
+      }
+      loops.push_back(state);
+    }
+    record.Set("loops", loops);
+    if (cost) {
+      record.Set("cost", Map<String, Integer>{{"mem", Integer(cost->mem)},
+                                              {"regs", Integer(cost->regs)}});
+    }
+    return record;
   }
 
   void InferInFreeMode(LayoutMap &layout_map,
@@ -1442,109 +1501,150 @@ private:
     // (An epoch's update nests and its init/finalize ops now share the
     // reducer buffer in use_list_, so the union above already links them.)
 
-    std::unordered_map<int, std::vector<int>> components;
-    for (int i = 0; i < infer_list_.size(); i++) {
-      int root = uf.Find(i);
-      components[root].push_back(i);
+    std::unordered_map<int, std::vector<int>> groups;
+    for (int i = 0; i < static_cast<int>(infer_list_.size()); ++i) {
+      groups[uf.Find(i)].push_back(i);
     }
-    // Create a map from root to buffers
-    std::unordered_map<int, std::vector<Buffer>> components_buffers;
-    for (const auto &[buffer, infer_indices] : use_list_) {
-      int root = uf.Find(infer_indices[0]);
-      components_buffers[root].push_back(buffer);
+    // Component IDs follow program order, independent of hash-table order.
+    std::vector<std::vector<int>> components;
+    for (auto &[root, members] : groups) {
+      components.push_back(std::move(members));
     }
-    // Keep components_buffers for debug purpose
-    (void)components_buffers;
+    std::sort(
+        components.begin(), components.end(),
+        [](const auto &a, const auto &b) { return a.front() < b.front(); });
 
-    // For each component, try each op as root, and determine the least
-    // replicated one
-    std::unique_ptr<LayoutCostModel> cost_model =
-        LayoutCostModel::Create(tl_config::LayoutCostModelName(), target_);
-    DLOG(INFO) << "[InferInFreeMode] cost model: " << cost_model->Name();
-    for (auto &&[root, members] : components) {
-      DLOG(INFO) << "======================= processing component " << root
-                 << '\n';
-      std::vector<TileOperator> best_infer_list;
-      LayoutMap best_layout_map;
+    auto selection = tl_config::LayoutSelectionConfig::Current();
+    bool record = !selection.dump_dir.empty();
+    for (const auto &[component, candidate] : selection.choices) {
+      bool found = false;
+      for (size_t i = 0; i < components.size(); ++i) {
+        found |= component == String(std::to_string(i));
+      }
+      ICHECK(found) << "Unknown layout component " << component
+                    << ". Function has " << components.size() << " components";
+    }
+    // Manual mode never constructs or invokes a cost model.
+    std::unique_ptr<LayoutCostModel> cost_model;
+    if (!selection.manual) {
+      cost_model =
+          LayoutCostModel::Create(tl_config::LayoutCostModelName(), target_);
+    }
+    for (size_t component_id = 0; component_id < components.size();
+         ++component_id) {
+      const auto &members = components[component_id];
+      std::optional<AttemptOutcome> selected;
       AttemptCost best_cost;
-      bool has_best = false;
-      int best_infer_root = -1;
+      int selected_id = -1;
+      int next_id = 0;
+      bool any_success = false;
+      std::vector<int> available;
+      Array<TraceRecord> candidates;
+      int64_t requested = selection.CandidateFor(component_id);
 
-      auto adopt = [&](AttemptOutcome &&outcome, int attempt_root) {
-        best_infer_list = std::move(outcome.infer_list);
-        best_layout_map = std::move(outcome.layout_map);
-        best_cost = outcome.cost;
-        has_best = true;
-        best_infer_root = attempt_root;
-      };
-
-      // Try the native plan first, then a scalar alternative at eligible
-      // reducer roots. Scalar ownership can avoid replicated accumulator
-      // slots; the existing cost model decides whether that is worthwhile.
-      for (int attempt_infer_root : members) {
-        const auto *loop = infer_list_[attempt_infer_root].as<ParallelOpNode>();
-        bool try_scalar =
-            cost_model->ExploreReducerScalarLayouts() && loop &&
-            loop->HasReducerUpdates() && !loop->GetLoopLayout().defined() &&
-            !loop->annotated_layout_unbound_.defined() &&
-            !loop->GetRoot()->annotations.count(attr::kCoalescedWidth);
-        for (int candidate_vector_size_limit : {0, 1}) {
-          if (candidate_vector_size_limit != 0 && !try_scalar) {
-            continue;
+      auto attempt = [&](int root, const std::string &variant, int cap,
+                         const std::vector<std::pair<Buffer, Fragment>> &seeds,
+                         bool enabled = true) {
+        // Assign before inference, so failed and skipped attempts retain IDs.
+        int id = next_id++;
+        if (!enabled) {
+          if (record) {
+            candidates.push_back(TraceRecord{
+                {"id", Integer(id)},
+                {"root", Integer(root)},
+                {"variant", String(variant)},
+                {"status", String("skipped")},
+                {"failure",
+                 String("Disabled by automatic cost-model policy")}});
           }
-          DLOG(INFO) << "----------------------- try root "
-                     << attempt_infer_root << " members " << members.size()
-                     << " candidate_vector_size_limit="
-                     << candidate_vector_size_limit << '\n';
-          auto outcome = RunOneAttempt(
-              attempt_infer_root, members, layout_map, strict_layout_map,
-              /*seed_layouts=*/{}, *cost_model, candidate_vector_size_limit);
-          if (!outcome) {
-            continue;
-          }
-          DLOG(INFO) << "[InferInFreeMode] attempt root " << attempt_infer_root
-                     << " cost model " << cost_model->Name()
-                     << " output: mem=" << outcome->cost.mem
-                     << " regs=" << outcome->cost.regs;
-          // Ties keep the earliest root and its native plan. The scalar
-          // alternative must improve the score to replace the same root.
-          if (!has_best || outcome->cost.BetterThan(best_cost) ||
-              (!best_cost.BetterThan(outcome->cost) &&
-               attempt_infer_root < best_infer_root)) {
-            adopt(std::move(*outcome), attempt_infer_root);
+          return;
+        }
+        std::string failure;
+        auto outcome = RunOneAttempt(root, members, layout_map,
+                                     strict_layout_map, seeds, &failure, cap);
+        std::optional<AttemptCost> cost;
+        if (outcome && cost_model) {
+          cost = cost_model->Score(members, outcome->infer_list,
+                                   outcome->layout_map);
+        }
+        if (record) {
+          candidates.push_back(SnapshotAttempt(id, root, variant, members,
+                                               outcome, failure, cost));
+        }
+        if (!outcome) {
+          return;
+        }
+        any_success = true;
+        available.push_back(id);
+        bool adopt = selection.manual
+                         ? id == requested
+                         : !selected || cost->BetterThan(best_cost);
+        // Iteration order already gives native plans and earlier roots ties.
+        if (adopt) {
+          selected = std::move(outcome);
+          selected_id = id;
+          if (cost) {
+            best_cost = *cost;
           }
         }
+      };
+
+      for (int root : members) {
+        const auto *loop = infer_list_[root].as<ParallelOpNode>();
+        bool scalar_eligible =
+            loop && loop->HasReducerUpdates() &&
+            !loop->GetLoopLayout().defined() &&
+            !loop->annotated_layout_unbound_.defined() &&
+            !loop->GetRoot()->annotations.count(attr::kCoalescedWidth);
+        attempt(root, "native", 0, {});
+        if (scalar_eligible) {
+          // Reserve the same ID across policies. Manual mode exposes this
+          // alternative even when the automatic IO-aware policy skips it.
+          attempt(root, "scalar", 1, {},
+                  selection.manual ||
+                      cost_model->ExploreReducerScalarLayouts());
+        }
       }
-      if (!has_best) {
-        // Reducer-only rescue (dst-steering): the verdict can be an induced
-        // narrow layout no consumer ordering can live with (e.g. a consumer
-        // also reads a strict-pinned conflicting source), killing every
-        // attempt. Retry once with the reserved dsts pre-seeded to the
-        // universally readable wide layout — finalize stays silent (dst
-        // owned) and consumers adapt, trading the narrow plan for a
-        // compiling wide one. Components without reservations get no seeds
-        // and fall through unchanged; a component that fails even this is a
-        // genuine inference failure.
+      // An exported fallback can be explicitly replayed even if manual-only
+      // scalar alternatives succeed under the same input constraints.
+      if (!any_success || (selection.manual && requested == next_id)) {
         auto seeds =
             steering_.FallbackSeeds(members, infer_list_, thread_bounds_vec_);
         if (!seeds.empty()) {
-          DLOG(INFO) << "[InferInFreeMode] all attempts failed; retrying with "
-                     << "wide fallback dst layouts";
-          auto outcome = RunOneAttempt(members.front(), members, layout_map,
-                                       strict_layout_map, seeds, *cost_model);
-          if (outcome) {
-            adopt(std::move(*outcome), members.front());
-          }
+          attempt(members.front(), "wide-fallback", 0, seeds);
         }
       }
-      ICHECK(has_best) << "no available layout found" << '\n';
-      // Apply the best plan for this component
-      infer_list_ = std::move(best_infer_list);
-      layout_map = best_layout_map;
-      DLOG(INFO) << "[InferInFreeMode] final selection: attempt root "
-                 << best_infer_root << " cost model " << cost_model->Name()
-                 << " output: mem=" << best_cost.mem
-                 << " regs=" << best_cost.regs;
+      if (record) {
+        Array<Integer> member_ids;
+        for (int member : members) {
+          member_ids.push_back(Integer(member));
+        }
+        layout_trace_.push_back(
+            TraceRecord{{"id", Integer(component_id)},
+                        {"members", member_ids},
+                        {"selected_candidate", Integer(selected_id)},
+                        {"candidates", candidates}});
+      }
+      if (selection.manual && !selected) {
+        std::ostringstream message;
+        message << "Cannot select layout candidate " << requested
+                << " for component " << component_id
+                << ". Successful candidates [";
+        for (size_t i = 0; i < available.size(); ++i) {
+          message << (i ? ", " : "") << available[i];
+        }
+        message
+            << "]. Generated IDs are 0 through " << next_id - 1
+            << ". The requested candidate is unavailable or failed inference";
+        ICHECK(false) << message.str();
+      }
+      ICHECK(selected.has_value())
+          << "no available layout found in component " << component_id;
+      // Adopt the complete operator state as well as the buffer layouts.
+      infer_list_ = std::move(selected->infer_list);
+      layout_map = std::move(selected->layout_map);
+      DLOG(INFO) << "[InferInFreeMode] component " << component_id
+                 << " selected candidate " << selected_id;
     }
   }
 };
@@ -1553,13 +1653,24 @@ class LayoutInferencer : public IRMutatorWithAnalyzer {
 public:
   static PrimFunc Substitute(PrimFunc f) {
     arith::Analyzer analyzer;
+    PrimFunc original = f;
     PrimFuncNode *fptr = f.CopyOnWrite();
     fptr->body = ParallelLoopFuser::Fuse(f->body);
     BufferUseDefCollector collector;
-    collector.Collect(f);
-    auto result = collector.Run();
-    LayoutInferencer substituter(result, &analyzer);
-    fptr->body = substituter.VisitStmt(f->body);
+    try {
+      collector.Collect(f);
+      auto result = collector.Run();
+      LayoutInferencer substituter(result, &analyzer);
+      fptr->body = substituter.VisitStmt(f->body);
+    } catch (const std::exception &error) {
+      try {
+        collector.WriteTrace(original, "failed", error.what());
+      } catch (const std::exception &export_error) {
+        LOG(WARNING) << "Failed to export layout trace " << export_error.what();
+      }
+      throw;
+    }
+    collector.WriteTrace(original, "success");
     return f;
   }
 
